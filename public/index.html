@@ -230,17 +230,17 @@
       max-width: 448px;
       width: 100%;
       margin: 0 auto;
-      padding: 10px 14px 12px;
+      padding: 8px 14px 10px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
     }
 
     /* RATING SECTION */
     .rating-block {
       text-align: center;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .rating-heading {
       font-size: 19px;
@@ -256,7 +256,7 @@
       margin: 4px 0 2px;
     }
     .star-btn {
-      font-size: 28px;
+      font-size: 27px;
       line-height: 1;
       color: #fbbf24;
       filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.42));
@@ -268,19 +268,20 @@
     }
     .star-btn:active { transform: scale(0.9); }
     .star-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--primary-dark);
     }
 
-    /* TINDER 3D CARD STACK */
+    /* TINDER 3D SQUARISH CARD STACK */
     .stack-outer {
       width: 100%;
-      margin-bottom: 4px;
+      max-width: 345px;
+      margin: 0 auto 4px;
     }
     .stack-stage {
       position: relative;
-      height: clamp(220px, 34dvh, 285px);
+      height: clamp(260px, 38dvh, 320px);
       width: 100%;
       perspective: 1000px;
     }
@@ -289,7 +290,7 @@
       position: absolute;
       inset: 0;
       border-radius: 26px;
-      padding: 20px 22px;
+      padding: 18px 20px;
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -298,9 +299,9 @@
       will-change: transform, opacity;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: pan-y;
+      touch-action: none;
     }
-    .review-card.is-front { cursor: grab; }
+    .review-card.is-front { cursor: grab; touch-action: none; }
     .review-card.is-front:active { cursor: grabbing; }
     .review-card.is-back { pointer-events: none; }
     .review-card.animate-spring {
@@ -424,7 +425,7 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      margin: 14px 0 10px;
+      margin: 16px 0 10px;
     }
     .nav-circle-btn {
       width: 38px;
@@ -495,23 +496,23 @@
       text-align: center;
     }
     .footer-title {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-dark);
     }
     .footer-address {
-      font-size: 10.5px;
+      font-size: 10px;
       color: #64748b;
       margin-top: 2px;
-      line-height: 1.35;
+      line-height: 1.3;
     }
     .footer-links {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 5px;
-      font-size: 10.5px;
+      margin-top: 4px;
+      font-size: 10px;
     }
     .footer-link {
       color: var(--primary-dark);
@@ -520,10 +521,10 @@
     .footer-sep { color: #cbd5e1; }
 
     .qrm-credit {
-      margin-top: 6px;
-      padding-top: 6px;
+      margin-top: 5px;
+      padding-top: 5px;
       border-top: 1px dashed var(--border);
-      font-size: 10.5px;
+      font-size: 10px;
       color: #94a3b8;
     }
     .qrm-credit a {
@@ -1189,9 +1190,27 @@
       }, 240);
     }
 
+    function syncBackCardPreview(targetIdx) {
+      const secondCard = stackStage.querySelector('[data-pos="1"]');
+      const item = REVIEWS_DECK[targetIdx];
+      if (!secondCard || !item) return;
+      secondCard.className = `review-card ${item.themeClass} animate-spring is-back`;
+      const pill = secondCard.querySelector(".category-pill");
+      const display = secondCard.querySelector(".review-display");
+      if (pill) pill.textContent = item.category;
+      if (display) {
+        const len = item.text.length;
+        display.className = `review-display ${len > 280 ? "text-long" : len > 165 ? "text-med" : "text-short"}`;
+        display.textContent = `"${item.text}"`;
+      }
+    }
+
     prevBtn.addEventListener("click", () => {
       const frontCard = stackStage.querySelector('[data-pos="0"]');
-      if (frontCard) flyOutCard(frontCard, 1, -1);
+      if (!frontCard || isAnimating || REVIEWS_DECK.length < 2) return;
+      const prevIdx = (currentIndex - 1 + REVIEWS_DECK.length) % REVIEWS_DECK.length;
+      syncBackCardPreview(prevIdx);
+      flyOutCard(frontCard, 1, -1);
     });
 
     nextBtn.addEventListener("click", () => {
@@ -1202,8 +1221,14 @@
     shuffleBtn.addEventListener("click", () => {
       const frontCard = stackStage.querySelector('[data-pos="0"]');
       if (!frontCard || isAnimating || REVIEWS_DECK.length < 2) return;
-      const randStep = Math.floor(Math.random() * (REVIEWS_DECK.length - 1)) + 1;
-      flyOutCard(frontCard, -1, randStep);
+      const nextIdx = (currentIndex + 1) % REVIEWS_DECK.length;
+      if (REVIEWS_DECK.length > 2) {
+        const offset = Math.floor(Math.random() * (REVIEWS_DECK.length - 2)) + 2;
+        const pickIdx = (currentIndex + offset) % REVIEWS_DECK.length;
+        [REVIEWS_DECK[nextIdx], REVIEWS_DECK[pickIdx]] = [REVIEWS_DECK[pickIdx], REVIEWS_DECK[nextIdx]];
+      }
+      syncBackCardPreview(nextIdx);
+      flyOutCard(frontCard, -1, 1);
     });
 
     function setupStars() {
@@ -1274,15 +1299,15 @@
       confettiCanvas.height = window.innerHeight;
 
       const colors = ["#f97316", "#f59e0b", "#10b981", "#8b5cf6", "#ec4899", "#38bdf8", "#fde047"];
-      const pieces = Array.from({ length: 85 }, () => ({
-        x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
-        y: confettiCanvas.height * 0.32,
-        vx: (Math.random() - 0.5) * 14,
-        vy: -Math.random() * 13 - 4,
+      const pieces = Array.from({ length: 75 }, () => ({
+        x: confettiCanvas.width * (0.15 + Math.random() * 0.7),
+        y: confettiCanvas.height * 0.25,
+        vx: (Math.random() - 0.5) * 7.5,
+        vy: -Math.random() * 6 - 2,
         w: 6 + Math.random() * 6,
         h: 4 + Math.random() * 5,
         rot: Math.random() * 360,
-        vRot: (Math.random() - 0.5) * 14,
+        vRot: (Math.random() - 0.5) * 8,
         color: colors[Math.floor(Math.random() * colors.length)],
         life: 1
       }));
@@ -1295,10 +1320,10 @@
         for (const p of pieces) {
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.38;
-          p.vx *= 0.99;
+          p.vy += 0.14;
+          p.vx *= 0.992;
           p.rot += p.vRot;
-          p.life -= 0.011;
+          p.life -= 0.0055;
           if (p.life > 0 && p.y < confettiCanvas.height + 20) {
             alive = true;
             ctx.save();
@@ -1310,7 +1335,7 @@
             ctx.restore();
           }
         }
-        if (alive && frame < 140) {
+        if (alive && frame < 240) {
           requestAnimationFrame(tick);
         } else {
           ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
