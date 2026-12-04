@@ -230,20 +230,20 @@
       max-width: 448px;
       width: 100%;
       margin: 0 auto;
-      padding: 8px 14px 10px;
+      padding: 14px 16px 14px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
     }
 
     /* RATING SECTION */
     .rating-block {
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
     .rating-heading {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--text-dark);
       letter-spacing: -0.02em;
@@ -252,11 +252,11 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 5px;
-      margin: 4px 0 2px;
+      gap: 6px;
+      margin: 5px 0 3px;
     }
     .star-btn {
-      font-size: 27px;
+      font-size: 29px;
       line-height: 1;
       color: #fbbf24;
       filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.42));
@@ -268,20 +268,19 @@
     }
     .star-btn:active { transform: scale(0.9); }
     .star-label {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--primary-dark);
     }
 
-    /* TINDER 3D SQUARISH CARD STACK */
+    /* TINDER 3D SQUARISH-RECTANGLE CARD STACK */
     .stack-outer {
       width: 100%;
-      max-width: 345px;
-      margin: 0 auto 4px;
+      margin: 0 auto 6px;
     }
     .stack-stage {
       position: relative;
-      height: clamp(260px, 38dvh, 320px);
+      height: clamp(285px, 41dvh, 330px);
       width: 100%;
       perspective: 1000px;
     }
@@ -376,6 +375,11 @@
       padding: 6px 0;
       max-height: calc(100% - 82px);
       overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .card-body::-webkit-scrollbar {
+      display: none;
     }
     .review-display {
       font-weight: 600;
@@ -425,7 +429,7 @@
       align-items: center;
       justify-content: center;
       gap: 14px;
-      margin: 16px 0 10px;
+      margin: 18px 0 12px;
     }
     .nav-circle-btn {
       width: 38px;
@@ -490,8 +494,8 @@
 
     /* FOOTER */
     .site-footer {
-      margin-top: 10px;
-      padding-top: 8px;
+      margin-top: 14px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
       text-align: center;
     }
