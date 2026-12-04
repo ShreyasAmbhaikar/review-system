@@ -6,8 +6,8 @@ function getISTDateString() {
   return istTime.toISOString().slice(0, 10);
 }
 
-function randomCap7to13() {
-  return Math.floor(Math.random() * 7) + 7; // 7..13 inclusive
+function randomCap5to13() {
+  return Math.floor(Math.random() * 9) + 5; // 5..13 inclusive
 }
 
 export async function onRequestPost({ request, env }) {
@@ -53,7 +53,7 @@ export async function onRequestPost({ request, env }) {
     state = {
       usedIds: [],
       dailyDate: today,
-      dailyCap: randomCap7to13(),
+      dailyCap: randomCap5to13(),
       dailyCount: 0
     };
   }
@@ -62,10 +62,10 @@ export async function onRequestPost({ request, env }) {
     state.usedIds = [];
   }
 
-  // Roll a fresh independent random cap (7..13) on a new IST day
+  // Roll a fresh independent random cap (5..13) on a new IST day
   if (state.dailyDate !== today) {
     state.dailyDate = today;
-    state.dailyCap = randomCap7to13();
+    state.dailyCap = randomCap5to13();
     state.dailyCount = 0;
   }
 
