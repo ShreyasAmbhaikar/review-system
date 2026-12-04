@@ -657,6 +657,10 @@
       return `review_sys_used_${CLINIC_SLUG}`;
     }
 
+    function getLocalSubmittedKey() {
+      return `review_sys_submitted_${CLINIC_SLUG}`;
+    }
+
     function getLocalUsedIds() {
       try {
         return JSON.parse(localStorage.getItem(getLocalUsedKey()) || "[]");
@@ -1016,11 +1020,19 @@
       const textToCopy = currentItem.text.trim();
       copyTextSynchronously(textToCopy);
 
-      // Avoid double-burning KV writes from the exact same device
-      const localUsed = getLocalUsedIds();
-      if (!localUsed.includes(currentItem.id)) {
-        localUsed.push(currentItem.id);
-        try { localStorage.setItem(getLocalUsedKey(), JSON.stringify(localUsed)); } catch (e) {}
+      // 1-device lock: only the first submission from this phone marks KV used
+      let alreadySubmitted = false;
+      try {
+        alreadySubmitted = Boolean(localStorage.getItem(getLocalSubmittedKey()));
+      } catch (e) {}
+
+      if (!alreadySubmitted) {
+        try { localStorage.setItem(getLocalSubmittedKey(), "1"); } catch (e) {}
+        const localUsed = getLocalUsedIds();
+        if (!localUsed.includes(currentItem.id)) {
+          localUsed.push(currentItem.id);
+          try { localStorage.setItem(getLocalUsedKey(), JSON.stringify(localUsed)); } catch (e) {}
+        }
         markReviewUsedGlobally(currentItem.id);
       }
 

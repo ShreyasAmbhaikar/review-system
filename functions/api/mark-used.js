@@ -1,5 +1,8 @@
 import { getClinic } from "../_data/registry.js";
 
+const IP_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
+const MAX_RECENT_IPS = 15;
+
 function getISTDateString() {
   const now = new Date();
   const istTime = new Date(now.getTime() + 330 * 60 * 1000);
@@ -8,6 +11,16 @@ function getISTDateString() {
 
 function randomCap5to13() {
   return Math.floor(Math.random() * 9) + 5; // 5..13 inclusive
+}
+
+async function hashIp(ip) {
+  if (!ip) return "";
+  const data = new TextEncoder().encode(ip);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(digest))
+    .slice(0, 6)
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
 }
 
 export async function onRequestPost({ request, env }) {
@@ -41,8 +54,11 @@ export async function onRequestPost({ request, env }) {
 
   const key = `clinic:${slug}`;
   const today = getISTDateString();
-  let state = null;
+  const nowMs = Date.now();
+  const clientIp = request.headers.get("CF-Connecting-IP") || "";
+  const ipHash = await hashIp(clientIp);
 
+  let state = null;
   try {
     state = await env.REVIEW_KV.get(key, "json");
   } catch (e) {
@@ -54,19 +70,35 @@ export async function onRequestPost({ request, env }) {
       usedIds: [],
       dailyDate: today,
       dailyCap: randomCap5to13(),
-      dailyCount: 0
+      dailyCount: 0,
+      recentIps: []
     };
   }
 
-  if (!Array.isArray(state.usedIds)) {
-    state.usedIds = [];
-  }
+  if (!Array.isArray(state.usedIds)) state.usedIds = [];
+  if (!Array.isArray(state.recentIps)) state.recentIps = [];
 
   // Roll a fresh independent random cap (5..13) on a new IST day
   if (state.dailyDate !== today) {
     state.dailyDate = today;
     state.dailyCap = randomCap5to13();
     state.dailyCount = 0;
+  }
+
+  // Prune expired IP entries older than 5 minutes
+  state.recentIps = state.recentIps.filter(
+    (entry) => entry && typeof entry.t === "number" && nowMs - entry.t < IP_COOLDOWN_MS
+  );
+
+  // 5-minute IP burst cooldown: skip KV write if same IP submitted within 5 mins
+  if (ipHash && state.recentIps.some((entry) => entry.h === ipHash)) {
+    return new Response(
+      JSON.stringify({ ok: true, ipCooldown: true }),
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      }
+    );
   }
 
   // Hard random daily cap check: skip KV write if today's cap is reached
@@ -86,11 +118,17 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (!state.usedIds.includes(reviewId)) {
-    // Auto-reset if all reviews in this clinic's pool are exhausted
     if (state.usedIds.length >= clinic.reviews.length) {
       state.usedIds = [reviewId];
     } else {
       state.usedIds.push(reviewId);
+    }
+  }
+
+  if (ipHash) {
+    state.recentIps.push({ h: ipHash, t: nowMs });
+    if (state.recentIps.length > MAX_RECENT_IPS) {
+      state.recentIps = state.recentIps.slice(-MAX_RECENT_IPS);
     }
   }
 
