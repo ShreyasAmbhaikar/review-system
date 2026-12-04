@@ -136,7 +136,7 @@
     .header-inner {
       max-width: 448px;
       margin: 0 auto;
-      padding: 11px 16px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -145,16 +145,16 @@
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
     .logo-box {
-      width: 52px;
-      height: 44px;
-      border-radius: 12px;
+      width: 46px;
+      height: 38px;
+      border-radius: 10px;
       background: #ffffff;
       border: 1px solid var(--pill-border);
-      padding: 4px;
+      padding: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -230,20 +230,20 @@
       max-width: 448px;
       width: 100%;
       margin: 0 auto;
-      padding: 16px 16px 24px;
+      padding: 10px 14px 12px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-between;
     }
 
     /* RATING SECTION */
     .rating-block {
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 6px;
     }
     .rating-heading {
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--text-dark);
       letter-spacing: -0.02em;
@@ -252,11 +252,11 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 6px;
-      margin: 8px 0 4px;
+      gap: 5px;
+      margin: 4px 0 2px;
     }
     .star-btn {
-      font-size: 34px;
+      font-size: 28px;
       line-height: 1;
       color: #fbbf24;
       filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.42));
@@ -268,7 +268,7 @@
     }
     .star-btn:active { transform: scale(0.9); }
     .star-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--primary-dark);
     }
@@ -276,16 +276,13 @@
     /* TINDER 3D CARD STACK */
     .stack-outer {
       width: 100%;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }
     .stack-stage {
       position: relative;
-      height: 335px;
+      height: clamp(220px, 34dvh, 285px);
       width: 100%;
       perspective: 1000px;
-    }
-    @media (max-width: 390px) {
-      .stack-stage { height: 360px; }
     }
 
     .review-card {
@@ -375,8 +372,8 @@
       position: relative;
       z-index: 2;
       margin: auto 0;
-      padding: 8px 0;
-      max-height: 215px;
+      padding: 6px 0;
+      max-height: calc(100% - 82px);
       overflow-y: auto;
     }
     .review-display {
@@ -426,12 +423,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      margin: 22px 0 20px;
+      gap: 14px;
+      margin: 14px 0 10px;
     }
     .nav-circle-btn {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #ffffff;
       border: 1px solid var(--border);
@@ -443,13 +440,13 @@
       transition: transform 0.12s ease;
     }
     .nav-circle-btn:active { transform: scale(0.9); }
-    .nav-circle-btn svg { width: 20px; height: 20px; }
+    .nav-circle-btn svg { width: 18px; height: 18px; }
 
     .shuffle-pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
       background: #ffffff;
       border: 1px solid var(--border);
@@ -469,9 +466,9 @@
     /* SUBMIT CTA */
     .submit-btn {
       width: 100%;
-      padding: 16px 24px;
-      border-radius: 16px;
-      font-size: 16px;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-size: 15px;
       font-weight: 800;
       color: #ffffff;
       background: var(--cta-gradient);
@@ -479,42 +476,42 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       transition: transform 0.12s ease;
     }
     .submit-btn:active { transform: scale(0.98); }
     .submit-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       color: #ffffff;
       opacity: 0.9;
     }
 
     /* FOOTER */
     .site-footer {
-      margin-top: 26px;
-      padding-top: 16px;
+      margin-top: 10px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
       text-align: center;
     }
     .footer-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--text-dark);
     }
     .footer-address {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #64748b;
-      margin-top: 3px;
-      line-height: 1.5;
+      margin-top: 2px;
+      line-height: 1.35;
     }
     .footer-links {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin-top: 8px;
-      font-size: 11px;
+      gap: 8px;
+      margin-top: 5px;
+      font-size: 10.5px;
     }
     .footer-link {
       color: var(--primary-dark);
@@ -523,10 +520,10 @@
     .footer-sep { color: #cbd5e1; }
 
     .qrm-credit {
-      margin-top: 14px;
-      padding-top: 10px;
+      margin-top: 6px;
+      padding-top: 6px;
       border-top: 1px dashed var(--border);
-      font-size: 11px;
+      font-size: 10.5px;
       color: #94a3b8;
     }
     .qrm-credit a {
@@ -598,18 +595,44 @@
       background: rgba(255, 255, 255, 0.35);
     }
     .modal-check {
-      width: 48px;
-      height: 48px;
+      width: 58px;
+      height: 58px;
       margin: 0 auto 10px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.1);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      font-weight: 800;
+    }
+    .modal-check svg {
+      width: 30px;
+      height: 30px;
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+    }
+    .modal-backdrop.open .modal-check {
+      animation: popBadge 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    .modal-backdrop.open .modal-check svg {
+      animation: drawCheck 0.45s 0.18s ease-out forwards;
+    }
+    @keyframes popBadge {
+      0% { transform: scale(0.4); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1001;
     }
     .modal-title {
       font-size: 20px;
@@ -814,12 +837,18 @@
     </main>
   </div>
 
+  <canvas id="confettiCanvas" class="hidden"></canvas>
+
   <!-- ALREADY SUBMITTED THANK YOU + QRM PROMO MODAL -->
   <div id="alreadySubmittedModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-hero">
         <button id="closeModalBtn" type="button" class="modal-close-x" aria-label="Close">✕</button>
-        <div class="modal-check">✓</div>
+        <div class="modal-check">
+          <svg fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
         <h3 id="modalTitle" class="modal-title">Thank You!</h3>
         <p class="modal-desc">
           You have already submitted a review from this device. We truly appreciate your feedback!
@@ -1235,9 +1264,65 @@
 
     const alreadySubmittedModal = document.getElementById("alreadySubmittedModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
+    const confettiCanvas = document.getElementById("confettiCanvas");
+
+    function launchConfetti() {
+      const ctx = confettiCanvas.getContext("2d");
+      if (!ctx) return;
+      confettiCanvas.classList.remove("hidden");
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+
+      const colors = ["#f97316", "#f59e0b", "#10b981", "#8b5cf6", "#ec4899", "#38bdf8", "#fde047"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+        y: confettiCanvas.height * 0.32,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 13 - 4,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 14,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+
+      let frame = 0;
+      function tick() {
+        frame++;
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let alive = false;
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.38;
+          p.vx *= 0.99;
+          p.rot += p.vRot;
+          p.life -= 0.011;
+          if (p.life > 0 && p.y < confettiCanvas.height + 20) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+        if (alive && frame < 140) {
+          requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          confettiCanvas.classList.add("hidden");
+        }
+      }
+      requestAnimationFrame(tick);
+    }
 
     function openAlreadySubmittedModal() {
       alreadySubmittedModal.classList.add("open");
+      launchConfetti();
     }
 
     function closeAlreadySubmittedModal() {
