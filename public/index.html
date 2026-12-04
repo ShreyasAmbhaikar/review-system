@@ -1283,9 +1283,31 @@
 
       toast.classList.add("show");
 
+      // Remove submitted card from in-memory deck right away
+      if (REVIEWS_DECK.length > 1) {
+        REVIEWS_DECK.splice(currentIndex, 1);
+        if (currentIndex >= REVIEWS_DECK.length) currentIndex = 0;
+        renderStack();
+      }
+
       setTimeout(() => {
+        toast.classList.remove("show");
         window.location.href = CLINIC_META.gmbUrl;
       }, 650);
+    });
+
+    // Clear stale toast & sync deck if restored from browser bfcache (Back button)
+    window.addEventListener("pageshow", () => {
+      toast.classList.remove("show");
+      if (REVIEWS_DECK.length > 1) {
+        const localUsed = new Set(getLocalUsedIds());
+        const remaining = REVIEWS_DECK.filter(item => !localUsed.has(item.id));
+        if (remaining.length > 0 && remaining.length !== REVIEWS_DECK.length) {
+          REVIEWS_DECK = remaining;
+          if (currentIndex >= REVIEWS_DECK.length) currentIndex = 0;
+          renderStack();
+        }
+      }
     });
   </script>
 </body>
