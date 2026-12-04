@@ -425,6 +425,8 @@
 
     /* DECK CONTROLS */
     .deck-controls {
+      position: relative;
+      z-index: 35;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1150,7 +1152,9 @@
 
         if (Math.abs(currentX) > 75) {
           const dir = currentX > 0 ? 1 : -1;
-          flyOutCard(frontCard, dir, dir > 0 ? -1 : 1);
+          const targetIdx = (currentIndex + (dir > 0 ? -1 : 1) + REVIEWS_DECK.length) % REVIEWS_DECK.length;
+          if (dir > 0) syncBackCardPreview(targetIdx);
+          flyOutCard(frontCard, dir, targetIdx);
         } else {
           frontCard.classList.add("animate-spring");
           frontCard.style.transform = "translate3d(0px, 0px, 0px) scale(1) rotate(0deg)";
@@ -1172,7 +1176,7 @@
       frontCard.addEventListener("pointercancel", onPointerUp);
     }
 
-    function flyOutCard(card, visualDir, stepDelta) {
+    function flyOutCard(card, visualDir, targetIdx) {
       if (isAnimating || REVIEWS_DECK.length < 2) return;
       isAnimating = true;
 
@@ -1188,7 +1192,7 @@
       }
 
       setTimeout(() => {
-        currentIndex = (currentIndex + stepDelta + REVIEWS_DECK.length) % REVIEWS_DECK.length;
+        currentIndex = (targetIdx + REVIEWS_DECK.length) % REVIEWS_DECK.length;
         renderStack();
         isAnimating = false;
       }, 240);
@@ -1214,25 +1218,25 @@
       if (!frontCard || isAnimating || REVIEWS_DECK.length < 2) return;
       const prevIdx = (currentIndex - 1 + REVIEWS_DECK.length) % REVIEWS_DECK.length;
       syncBackCardPreview(prevIdx);
-      flyOutCard(frontCard, 1, -1);
+      flyOutCard(frontCard, 1, prevIdx);
     });
 
     nextBtn.addEventListener("click", () => {
       const frontCard = stackStage.querySelector('[data-pos="0"]');
-      if (frontCard) flyOutCard(frontCard, -1, 1);
+      if (!frontCard || isAnimating || REVIEWS_DECK.length < 2) return;
+      const nextIdx = (currentIndex + 1) % REVIEWS_DECK.length;
+      flyOutCard(frontCard, -1, nextIdx);
     });
 
     shuffleBtn.addEventListener("click", () => {
       const frontCard = stackStage.querySelector('[data-pos="0"]');
       if (!frontCard || isAnimating || REVIEWS_DECK.length < 2) return;
-      const nextIdx = (currentIndex + 1) % REVIEWS_DECK.length;
-      if (REVIEWS_DECK.length > 2) {
-        const offset = Math.floor(Math.random() * (REVIEWS_DECK.length - 2)) + 2;
-        const pickIdx = (currentIndex + offset) % REVIEWS_DECK.length;
-        [REVIEWS_DECK[nextIdx], REVIEWS_DECK[pickIdx]] = [REVIEWS_DECK[pickIdx], REVIEWS_DECK[nextIdx]];
-      }
-      syncBackCardPreview(nextIdx);
-      flyOutCard(frontCard, -1, 1);
+      let randIdx;
+      do {
+        randIdx = Math.floor(Math.random() * REVIEWS_DECK.length);
+      } while (randIdx === currentIndex);
+      syncBackCardPreview(randIdx);
+      flyOutCard(frontCard, -1, randIdx);
     });
 
     function setupStars() {
