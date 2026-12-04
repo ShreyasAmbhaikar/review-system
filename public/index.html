@@ -521,6 +521,176 @@
       font-weight: 700;
     }
     .footer-sep { color: #cbd5e1; }
+
+    .qrm-credit {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .qrm-credit a {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .qrm-credit a:hover {
+      text-decoration: underline;
+    }
+
+    /* ALREADY SUBMITTED + QRM PROMO MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.35);
+      border: 1px solid var(--border);
+      transform: scale(0.95);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: scale(1);
+    }
+    .modal-top-bar {
+      height: 4px;
+      width: 100%;
+      background: var(--header-accent);
+    }
+    .modal-body {
+      padding: 22px 20px 18px;
+      text-align: center;
+    }
+    .modal-check {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: var(--pill-bg);
+      color: var(--primary);
+      border: 1px solid var(--pill-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+    .modal-desc {
+      font-size: 12.5px;
+      color: #64748b;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .modal-close-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* QRM PROMO SECTION INSIDE MODAL */
+    .qrm-promo {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 16px 18px 18px;
+      text-align: left;
+    }
+    .qrm-promo-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .qrm-logo-wrap {
+      width: 48px;
+      height: 28px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .qrm-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .qrm-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+    .qrm-tag {
+      font-size: 10.5px;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    .qrm-pitch {
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .qrm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .qrm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text-dark);
+      border: 1px solid var(--border);
+    }
+    .qrm-pill.primary {
+      background: var(--cta-gradient);
+      color: #ffffff;
+      border: none;
+    }
+    .qrm-address {
+      font-size: 10.5px;
+      color: #64748b;
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
@@ -618,8 +788,49 @@
           <span class="footer-sep">•</span>
           <a id="footerWebsite" href="#" target="_blank" class="footer-link"></a>
         </div>
+        <p class="qrm-credit">
+          Developed by <a href="https://qrm-website.pages.dev/" target="_blank" rel="noopener">Quantum Reach Media</a>
+        </p>
       </footer>
     </main>
+  </div>
+
+  <!-- ALREADY SUBMITTED THANK YOU + QRM PROMO MODAL -->
+  <div id="alreadySubmittedModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-top-bar"></div>
+      <div class="modal-body">
+        <div class="modal-check">✓</div>
+        <h3 id="modalTitle" class="modal-title">Thank You!</h3>
+        <p class="modal-desc">
+          You have already submitted a review from this device. We truly appreciate your valuable feedback!
+        </p>
+        <button id="closeModalBtn" type="button" class="modal-close-btn">Close</button>
+      </div>
+      <div class="qrm-promo">
+        <div class="qrm-promo-head">
+          <div class="qrm-logo-wrap">
+            <img src="/logos/qrm.png" alt="Quantum Reach Media Logo">
+          </div>
+          <div>
+            <div class="qrm-name">Quantum Reach Media, Pune</div>
+            <div class="qrm-tag">Smart Review &amp; Digital Growth Systems</div>
+          </div>
+        </div>
+        <p class="qrm-pitch">
+          Want to generate more Google reviews with a custom system like this for your clinic or business? Reach out to us!
+        </p>
+        <div class="qrm-actions">
+          <a href="https://qrm-website.pages.dev/" target="_blank" rel="noopener" class="qrm-pill primary">🌐 Visit Website</a>
+          <a href="https://www.google.com/maps/place/Quantum+Reach+Media,+Pune/@18.5558427,73.9214858,826m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bc2c194ca38c183:0xe9c0270609fb909b!8m2!3d18.5558427!4d73.9214858!16s%2Fg%2F11nhhnyhdy?hl=en&entry=ttu" target="_blank" rel="noopener" class="qrm-pill">📍 Google Profile</a>
+          <a href="tel:07738812028" class="qrm-pill">📞 077388 12028</a>
+          <a href="tel:9284394722" class="qrm-pill">📞 92843 94722</a>
+        </div>
+        <p class="qrm-address">
+          Survey Number 43, Lohar Arcade, Somnath Nagar, Wadgaon Sheri, Pune, MH 411014
+        </p>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1007,7 +1218,36 @@
       }).catch(() => {});
     }
 
+    const submitGoogleBtn = document.getElementById("submitGoogleBtn");
+    const toast = document.getElementById("toast");
+    const alreadySubmittedModal = document.getElementById("alreadySubmittedModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function openAlreadySubmittedModal() {
+      alreadySubmittedModal.classList.add("open");
+    }
+
+    function closeAlreadySubmittedModal() {
+      alreadySubmittedModal.classList.remove("open");
+    }
+
+    closeModalBtn.addEventListener("click", closeAlreadySubmittedModal);
+    alreadySubmittedModal.addEventListener("click", (e) => {
+      if (e.target === alreadySubmittedModal) closeAlreadySubmittedModal();
+    });
+
     submitGoogleBtn.addEventListener("click", () => {
+      // 1-device lock: block repeat submissions and show Thank You + QRM promo modal
+      let alreadySubmitted = false;
+      try {
+        alreadySubmitted = Boolean(localStorage.getItem(getLocalSubmittedKey()));
+      } catch (e) {}
+
+      if (alreadySubmitted) {
+        openAlreadySubmittedModal();
+        return;
+      }
+
       const currentItem = REVIEWS_DECK[currentIndex];
       if (!currentItem) return;
 
@@ -1020,21 +1260,13 @@
       const textToCopy = currentItem.text.trim();
       copyTextSynchronously(textToCopy);
 
-      // 1-device lock: only the first submission from this phone marks KV used
-      let alreadySubmitted = false;
-      try {
-        alreadySubmitted = Boolean(localStorage.getItem(getLocalSubmittedKey()));
-      } catch (e) {}
-
-      if (!alreadySubmitted) {
-        try { localStorage.setItem(getLocalSubmittedKey(), "1"); } catch (e) {}
-        const localUsed = getLocalUsedIds();
-        if (!localUsed.includes(currentItem.id)) {
-          localUsed.push(currentItem.id);
-          try { localStorage.setItem(getLocalUsedKey(), JSON.stringify(localUsed)); } catch (e) {}
-        }
-        markReviewUsedGlobally(currentItem.id);
+      try { localStorage.setItem(getLocalSubmittedKey(), "1"); } catch (e) {}
+      const localUsed = getLocalUsedIds();
+      if (!localUsed.includes(currentItem.id)) {
+        localUsed.push(currentItem.id);
+        try { localStorage.setItem(getLocalUsedKey(), JSON.stringify(localUsed)); } catch (e) {}
       }
+      markReviewUsedGlobally(currentItem.id);
 
       toast.classList.add("show");
 
