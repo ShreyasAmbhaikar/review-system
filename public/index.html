@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Share Your Experience</title>
+  <link id="favicon" rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF8F3;
+      --text-dark: #231815;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --accent: #f59e0b;
+      --border: #EFE3D8;
+      --pill-bg: #fff7ed;
+      --pill-text: #c2410c;
+      --pill-border: #fed7aa;
+      --header-accent: linear-gradient(90deg, #ea580c, #f59e0b, #c2410c);
+      --cta-gradient: linear-gradient(90deg, #ea580c, #f97316, #c2410c);
+      --cta-shadow: rgba(234, 88, 12, 0.42);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      outline: none;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* LOADING & NOT FOUND STATES */
+    .state-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #475569;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #e2e8f0;
+      border-top-color: #64748b;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* TOP TOAST */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translate(-50%, -18px);
+      z-index: 999;
+      background: var(--text-dark);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+    .header-accent {
+      height: 4px;
+      width: 100%;
+      background: var(--header-accent);
+    }
+    .header-inner {
+      max-width: 448px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .logo-box {
+      width: 52px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--pill-border);
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 3px;
+    }
+    .google-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--pill-border);
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .brand-loc {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--pill-border);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: opacity 0.15s ease;
+    }
+    .call-btn:active { opacity: 0.8; }
+    .call-btn svg {
+      width: 14px;
+      height: 14px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* MAIN */
+    .main-wrap {
+      max-width: 448px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* RATING SECTION */
+    .rating-block {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .rating-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+    }
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 4px;
+    }
+    .star-btn {
+      font-size: 34px;
+      line-height: 1;
+      color: #fbbf24;
+      filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.42));
+      transition: transform 0.12s ease, color 0.15s ease;
+    }
+    .star-btn.inactive {
+      color: #cbd5e1;
+      filter: none;
+    }
+    .star-btn:active { transform: scale(0.9); }
+    .star-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    /* TINDER 3D CARD STACK */
+    .stack-outer {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+    .stack-stage {
+      position: relative;
+      height: 335px;
+      width: 100%;
+      perspective: 1000px;
+    }
+    @media (max-width: 390px) {
+      .stack-stage { height: 360px; }
+    }
+
+    .review-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      padding: 20px 22px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      will-change: transform, opacity;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .review-card.is-front { cursor: grab; }
+    .review-card.is-front:active { cursor: grabbing; }
+    .review-card.is-back { pointer-events: none; }
+    .review-card.animate-spring {
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    /* WARM CARD THEMES */
+    .warm-0 { background: linear-gradient(135deg, #ea580c, #f97316, #f59e0b); box-shadow: 0 18px 32px -10px rgba(234, 88, 12, 0.38); }
+    .warm-1 { background: linear-gradient(135deg, #0d9488, #10b981, #059669); box-shadow: 0 18px 32px -10px rgba(13, 148, 136, 0.38); }
+    .warm-2 { background: linear-gradient(135deg, #e11d48, #f43f5e, #fb7185); box-shadow: 0 18px 32px -10px rgba(225, 29, 72, 0.36); }
+    .warm-3 { background: linear-gradient(135deg, #2563eb, #3b82f6, #0284c7); box-shadow: 0 18px 32px -10px rgba(37, 99, 235, 0.36); }
+    .warm-4 { background: linear-gradient(135deg, #7c3aed, #8b5cf6, #a855f7); box-shadow: 0 18px 32px -10px rgba(124, 58, 237, 0.36); }
+    .warm-5 { background: linear-gradient(135deg, #d97706, #f59e0b, #ea580c); box-shadow: 0 18px 32px -10px rgba(217, 119, 6, 0.36); }
+    .warm-6 { background: linear-gradient(135deg, #0f766e, #0284c7, #2563eb); box-shadow: 0 18px 32px -10px rgba(15, 118, 110, 0.36); }
+    .warm-7 { background: linear-gradient(135deg, #c2410c, #ea580c, #e11d48); box-shadow: 0 18px 32px -10px rgba(194, 65, 12, 0.36); }
+
+    /* INDIGO/TEAL CARD THEMES */
+    .indigo-0 { background: linear-gradient(135deg, #432391, #5b34b3, #0d9488); box-shadow: 0 18px 32px -10px rgba(67, 35, 145, 0.38); }
+    .indigo-1 { background: linear-gradient(135deg, #0d9488, #14b8a6, #0284c7); box-shadow: 0 18px 32px -10px rgba(13, 148, 136, 0.38); }
+    .indigo-2 { background: linear-gradient(135deg, #6d28d9, #8b5cf6, #ec4899); box-shadow: 0 18px 32px -10px rgba(109, 40, 217, 0.36); }
+    .indigo-3 { background: linear-gradient(135deg, #0f766e, #059669, #10b981); box-shadow: 0 18px 32px -10px rgba(15, 118, 110, 0.36); }
+    .indigo-4 { background: linear-gradient(135deg, #2563eb, #4f46e5, #7c3aed); box-shadow: 0 18px 32px -10px rgba(79, 70, 229, 0.36); }
+    .indigo-5 { background: linear-gradient(135deg, #0284c7, #0ea5e9, #14b8a6); box-shadow: 0 18px 32px -10px rgba(2, 132, 199, 0.36); }
+    .indigo-6 { background: linear-gradient(135deg, #7e22ce, #a855f7, #6366f1); box-shadow: 0 18px 32px -10px rgba(126, 34, 206, 0.36); }
+    .indigo-7 { background: linear-gradient(135deg, #1e1b4b, #432391, #0f766e); box-shadow: 0 18px 32px -10px rgba(30, 27, 75, 0.38); }
+
+    .card-watermark {
+      position: absolute;
+      top: -14px;
+      right: 10px;
+      color: rgba(255, 255, 255, 0.12);
+      font-size: 112px;
+      font-family: Georgia, serif;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .card-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .category-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+    .edit-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.18);
+      color: #ffffff;
+    }
+    .card-body {
+      position: relative;
+      z-index: 2;
+      margin: auto 0;
+      padding: 8px 0;
+      max-height: 215px;
+      overflow-y: auto;
+    }
+    .review-display {
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .text-short { font-size: 16px; line-height: 1.55; }
+    .text-med { font-size: 14.5px; line-height: 1.52; }
+    .text-long { font-size: 13px; line-height: 1.44; }
+
+    .review-editor {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.48;
+      border-radius: 12px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      resize: none;
+      outline: none;
+    }
+
+    .card-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .card-stars {
+      color: #fde68a;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    /* DECK CONTROLS */
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 22px 0 20px;
+    }
+    .nav-circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: #475569;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+    .nav-circle-btn:active { transform: scale(0.9); }
+    .nav-circle-btn svg { width: 20px; height: 20px; }
+
+    .shuffle-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: transform 0.12s ease;
+    }
+    .shuffle-pill-btn:active { transform: scale(0.95); }
+    .shuffle-pill-btn svg {
+      width: 14px;
+      height: 14px;
+      color: var(--primary);
+    }
+
+    /* SUBMIT CTA */
+    .submit-btn {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--cta-gradient);
+      box-shadow: 0 10px 22px -6px var(--cta-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.12s ease;
+    }
+    .submit-btn:active { transform: scale(0.98); }
+    .submit-btn svg {
+      width: 20px;
+      height: 20px;
+      color: #ffffff;
+      opacity: 0.9;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .footer-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .footer-address {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    .footer-link {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .footer-sep { color: #cbd5e1; }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loadingScreen" class="state-screen">
+    <div class="spinner"></div>
+    <p style="font-size:13px;font-weight:600;">Loading reviews...</p>
+  </div>
+
+  <!-- NEUTRAL NOT FOUND SCREEN (NO CLINIC NAMES LEAKED) -->
+  <div id="notFoundScreen" class="state-screen hidden">
+    <h2 style="font-size:20px;font-weight:800;color:#1e293b;margin-bottom:6px;">Link Not Found</h2>
+    <p style="font-size:13px;max-width:280px;line-height:1.5;">Please scan a valid clinic QR code or check your link.</p>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="appShell" class="hidden" style="display:flex;flex-direction:column;min-height:100vh;">
+
+    <div id="toast" class="toast">
+      <span class="toast-dot"></span>
+      <span>Review copied! Paste &amp; Post on Google...</span>
+    </div>
+
+    <header class="site-header">
+      <div class="header-accent"></div>
+      <div class="header-inner">
+        <div class="brand-left">
+          <div class="logo-box">
+            <img id="clinicLogo" src="" alt="Clinic Logo">
+          </div>
+          <div class="brand-text">
+            <h1 id="clinicTitle" class="brand-title"></h1>
+            <div class="brand-meta">
+              <span id="googlePill" class="google-pill"></span>
+              <span id="clinicShortLoc" class="brand-loc"></span>
+            </div>
+          </div>
+        </div>
+        <a id="callBtn" href="#" class="call-btn" title="Call Clinic">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z"/>
+          </svg>
+          <span>Call</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <div class="rating-block">
+        <h2 class="rating-heading">How was your visit?</h2>
+        <div class="stars-row" id="starContainer">
+          <button type="button" class="star-btn" data-star="1">★</button>
+          <button type="button" class="star-btn" data-star="2">★</button>
+          <button type="button" class="star-btn" data-star="3">★</button>
+          <button type="button" class="star-btn" data-star="4">★</button>
+          <button type="button" class="star-btn" data-star="5">★</button>
+        </div>
+        <p id="starLabel" class="star-label">5.0 Stars — Excellent Experience</p>
+      </div>
+
+      <div class="stack-outer">
+        <div id="stackStage" class="stack-stage"></div>
+      </div>
+
+      <div class="deck-controls">
+        <button id="prevBtn" type="button" class="nav-circle-btn" aria-label="Previous card">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <button id="shuffleBtn" type="button" class="shuffle-pill-btn">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <span id="cardCounter">1 / 100</span>
+        </button>
+
+        <button id="nextBtn" type="button" class="nav-circle-btn" aria-label="Next card">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div>
+        <button id="submitGoogleBtn" type="button" class="submit-btn">
+          <span>Submit Review on Google</span>
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </button>
+      </div>
+
+      <footer class="site-footer">
+        <p id="footerTitle" class="footer-title"></p>
+        <p id="footerAddress" class="footer-address"></p>
+        <div class="footer-links">
+          <a id="footerPhone" href="#" class="footer-link"></a>
+          <span class="footer-sep">•</span>
+          <a id="footerWebsite" href="#" target="_blank" class="footer-link"></a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, "").split("/")[0];
+    const querySlug = new URLSearchParams(window.location.search).get("clinic");
+    const CLINIC_SLUG = (pathSlug || querySlug || "").trim().toLowerCase();
+
+    let CLINIC_META = null;
+    let REVIEWS_DECK = [];
+    let currentIndex = 0;
+    let isEditing = false;
+    let isAnimating = false;
+
+    const loadingScreen = document.getElementById("loadingScreen");
+    const notFoundScreen = document.getElementById("notFoundScreen");
+    const appShell = document.getElementById("appShell");
+    const stackStage = document.getElementById("stackStage");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const cardCounter = document.getElementById("cardCounter");
+    const submitGoogleBtn = document.getElementById("submitGoogleBtn");
+    const toast = document.getElementById("toast");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getLocalUsedKey() {
+      return `review_sys_used_${CLINIC_SLUG}`;
+    }
+
+    function getLocalUsedIds() {
+      try {
+        return JSON.parse(localStorage.getItem(getLocalUsedKey()) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function applyTheme(t) {
+      const root = document.documentElement.style;
+      root.setProperty("--bg", t.bg);
+      root.setProperty("--text-dark", t.textDark);
+      root.setProperty("--primary", t.primary);
+      root.setProperty("--primary-dark", t.primaryDark);
+      root.setProperty("--accent", t.accent);
+      root.setProperty("--border", t.border);
+      root.setProperty("--pill-bg", t.pillBg);
+      root.setProperty("--pill-text", t.pillText);
+      root.setProperty("--pill-border", t.pillBorder);
+      root.setProperty("--header-accent", t.headerAccent);
+      root.setProperty("--cta-gradient", t.ctaGradient);
+      root.setProperty("--cta-shadow", t.ctaShadow);
+    }
+
+    async function init() {
+      if (!CLINIC_SLUG) {
+        loadingScreen.classList.add("hidden");
+        notFoundScreen.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/reviews?clinic=${encodeURIComponent(CLINIC_SLUG)}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Not found");
+        const data = await res.json();
+
+        CLINIC_META = data.clinic;
+        applyTheme(CLINIC_META.theme);
+
+        document.title = `Review ${CLINIC_META.name} | ${CLINIC_META.shortLocation}`;
+        document.getElementById("favicon").href = CLINIC_META.logo;
+        document.getElementById("clinicLogo").src = CLINIC_META.logo;
+        document.getElementById("clinicTitle").innerText = CLINIC_META.name;
+        document.getElementById("googlePill").innerText = `★ ${CLINIC_META.googleRating} Google`;
+        document.getElementById("clinicShortLoc").innerText = CLINIC_META.shortLocation;
+        document.getElementById("callBtn").href = `tel:${CLINIC_META.phone}`;
+        document.getElementById("footerTitle").innerText = CLINIC_META.name;
+        document.getElementById("footerAddress").innerText = CLINIC_META.address;
+        document.getElementById("footerPhone").href = `tel:${CLINIC_META.phone}`;
+        document.getElementById("footerPhone").innerText = `📞 ${CLINIC_META.phoneDisplay}`;
+        document.getElementById("footerWebsite").href = CLINIC_META.websiteUrl;
+        document.getElementById("footerWebsite").innerText = CLINIC_META.websiteLabel;
+
+        const localUsed = new Set(getLocalUsedIds());
+        let filtered = data.reviews.filter(r => !localUsed.has(r.id));
+        if (filtered.length === 0) {
+          try { localStorage.removeItem(getLocalUsedKey()); } catch (e) {}
+          filtered = data.reviews;
+        }
+
+        const cardSet = CLINIC_META.theme.cardSet || "warm";
+        REVIEWS_DECK = shuffleArray(filtered).map((item, idx) => ({
+          ...item,
+          themeClass: `${cardSet}-${idx % 8}`
+        }));
+
+        loadingScreen.classList.add("hidden");
+        appShell.classList.remove("hidden");
+        setupStars();
+        renderStack();
+      } catch (err) {
+        loadingScreen.classList.add("hidden");
+        notFoundScreen.classList.remove("hidden");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+
+    function renderStack() {
+      isEditing = false;
+      stackStage.innerHTML = "";
+      if (REVIEWS_DECK.length === 0) return;
+
+      cardCounter.innerText = `${currentIndex + 1} / ${REVIEWS_DECK.length}`;
+
+      const visibleCount = Math.min(3, REVIEWS_DECK.length);
+      for (let pos = visibleCount - 1; pos >= 0; pos--) {
+        const idx = (currentIndex + pos) % REVIEWS_DECK.length;
+        const item = REVIEWS_DECK[idx];
+        const card = createCardElement(item, idx, pos);
+        stackStage.appendChild(card);
+      }
+    }
+
+    function createCardElement(item, idx, pos) {
+      const card = document.createElement("div");
+      card.className = `review-card ${item.themeClass} animate-spring ${pos === 0 ? "is-front" : "is-back"}`;
+      card.dataset.pos = pos;
+
+      if (pos === 0) {
+        card.style.zIndex = 30;
+        card.style.transform = "translate3d(0px, 0px, 0px) scale(1) rotate(0deg)";
+        card.style.opacity = "1";
+      } else if (pos === 1) {
+        card.style.zIndex = 20;
+        card.style.transform = "translate3d(0px, 14px, 0px) scale(0.94) rotate(2deg)";
+        card.style.opacity = "0.92";
+      } else {
+        card.style.zIndex = 10;
+        card.style.transform = "translate3d(0px, 26px, 0px) scale(0.88) rotate(-2deg)";
+        card.style.opacity = "0.78";
+      }
+
+      const len = item.text.length;
+      const textSizeClass = len > 280 ? "text-long" : len > 165 ? "text-med" : "text-short";
+
+      card.innerHTML = `
+        <div class="card-watermark">”</div>
+        <div class="card-top">
+          <span class="category-pill">${item.category}</span>
+          ${pos === 0 ? `
+            <button type="button" class="edit-toggle-btn">
+              <span>✏️</span>
+              <span class="edit-label">Edit</span>
+            </button>
+          ` : ""}
+        </div>
+        <div class="card-body">
+          <p class="review-display ${textSizeClass}">"${item.text}"</p>
+          <textarea class="review-editor hidden" rows="6"></textarea>
+        </div>
+        <div class="card-footer">
+          <span class="card-stars">★★★★★</span>
+          <span>Swipe card to change</span>
+        </div>
+      `;
+
+      if (pos === 0) {
+        attachDragPhysics(card);
+        attachEditToggle(card, idx);
+      }
+
+      return card;
+    }
+
+    function attachEditToggle(card, idx) {
+      const editBtn = card.querySelector(".edit-toggle-btn");
+      const editLabel = card.querySelector(".edit-label");
+      const displayEl = card.querySelector(".review-display");
+      const editorEl = card.querySelector(".review-editor");
+
+      editBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        isEditing = !isEditing;
+
+        if (isEditing) {
+          editorEl.value = REVIEWS_DECK[idx].text;
+          displayEl.classList.add("hidden");
+          editorEl.classList.remove("hidden");
+          editorEl.focus();
+          editLabel.innerText = "Done";
+        } else {
+          const updated = editorEl.value.trim();
+          if (updated) REVIEWS_DECK[idx].text = updated;
+          displayEl.innerText = `"${REVIEWS_DECK[idx].text}"`;
+          editorEl.classList.add("hidden");
+          displayEl.classList.remove("hidden");
+          editLabel.innerText = "Edit";
+        }
+      });
+
+      editorEl.addEventListener("input", () => {
+        const updated = editorEl.value.trim();
+        if (updated) REVIEWS_DECK[idx].text = updated;
+      });
+    }
+
+    function attachDragPhysics(frontCard) {
+      let startX = 0;
+      let startY = 0;
+      let currentX = 0;
+      let dragging = false;
+
+      const onPointerDown = (e) => {
+        if (isEditing || isAnimating || REVIEWS_DECK.length < 2) return;
+        if (e.target.closest("button, textarea")) return;
+
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        currentX = 0;
+        frontCard.classList.remove("animate-spring");
+        if (frontCard.setPointerCapture) {
+          try { frontCard.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      };
+
+      const onPointerMove = (e) => {
+        if (!dragging) return;
+        currentX = e.clientX - startX;
+        const deltaY = (e.clientY - startY) * 0.2;
+        const rotate = currentX * 0.06;
+
+        frontCard.style.transform = `translate3d(${currentX}px, ${deltaY}px, 0px) rotate(${rotate}deg)`;
+
+        const progress = Math.min(Math.abs(currentX) / 140, 1);
+        const secondCard = stackStage.querySelector('[data-pos="1"]');
+        const thirdCard = stackStage.querySelector('[data-pos="2"]');
+
+        if (secondCard) {
+          const sScale = 0.94 + 0.06 * progress;
+          const sY = 14 - 14 * progress;
+          const sRot = 2 - 2 * progress;
+          secondCard.style.transform = `translate3d(0px, ${sY}px, 0px) scale(${sScale}) rotate(${sRot}deg)`;
+          secondCard.style.opacity = `${0.92 + 0.08 * progress}`;
+        }
+        if (thirdCard) {
+          const tScale = 0.88 + 0.06 * progress;
+          const tY = 26 - 12 * progress;
+          thirdCard.style.transform = `translate3d(0px, ${tY}px, 0px) scale(${tScale}) rotate(-2deg)`;
+        }
+      };
+
+      const onPointerUp = () => {
+        if (!dragging) return;
+        dragging = false;
+
+        if (Math.abs(currentX) > 75) {
+          const dir = currentX > 0 ? 1 : -1;
+          flyOutCard(frontCard, dir, dir > 0 ? -1 : 1);
+        } else {
+          frontCard.classList.add("animate-spring");
+          frontCard.style.transform = "translate3d(0px, 0px, 0px) scale(1) rotate(0deg)";
+          const secondCard = stackStage.querySelector('[data-pos="1"]');
+          const thirdCard = stackStage.querySelector('[data-pos="2"]');
+          if (secondCard) {
+            secondCard.style.transform = "translate3d(0px, 14px, 0px) scale(0.94) rotate(2deg)";
+            secondCard.style.opacity = "0.92";
+          }
+          if (thirdCard) {
+            thirdCard.style.transform = "translate3d(0px, 26px, 0px) scale(0.88) rotate(-2deg)";
+          }
+        }
+      };
+
+      frontCard.addEventListener("pointerdown", onPointerDown);
+      frontCard.addEventListener("pointermove", onPointerMove);
+      frontCard.addEventListener("pointerup", onPointerUp);
+      frontCard.addEventListener("pointercancel", onPointerUp);
+    }
+
+    function flyOutCard(card, visualDir, stepDelta) {
+      if (isAnimating || REVIEWS_DECK.length < 2) return;
+      isAnimating = true;
+
+      card.classList.add("animate-spring");
+      card.style.transform = `translate3d(${visualDir * 420}px, 24px, 0px) rotate(${visualDir * 22}deg)`;
+      card.style.opacity = "0";
+
+      const secondCard = stackStage.querySelector('[data-pos="1"]');
+      if (secondCard) {
+        secondCard.classList.add("animate-spring");
+        secondCard.style.transform = "translate3d(0px, 0px, 0px) scale(1) rotate(0deg)";
+        secondCard.style.opacity = "1";
+      }
+
+      setTimeout(() => {
+        currentIndex = (currentIndex + stepDelta + REVIEWS_DECK.length) % REVIEWS_DECK.length;
+        renderStack();
+        isAnimating = false;
+      }, 240);
+    }
+
+    prevBtn.addEventListener("click", () => {
+      const frontCard = stackStage.querySelector('[data-pos="0"]');
+      if (frontCard) flyOutCard(frontCard, 1, -1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const frontCard = stackStage.querySelector('[data-pos="0"]');
+      if (frontCard) flyOutCard(frontCard, -1, 1);
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      const frontCard = stackStage.querySelector('[data-pos="0"]');
+      if (!frontCard || isAnimating || REVIEWS_DECK.length < 2) return;
+      const randStep = Math.floor(Math.random() * (REVIEWS_DECK.length - 1)) + 1;
+      flyOutCard(frontCard, -1, randStep);
+    });
+
+    function setupStars() {
+      const stars = document.querySelectorAll(".star-btn");
+      const starLabel = document.getElementById("starLabel");
+      const labels = [
+        "1.0 Star — Poor",
+        "2.0 Stars — Fair",
+        "3.0 Stars — Good",
+        "4.0 Stars — Very Good!",
+        "5.0 Stars — Excellent Experience"
+      ];
+
+      stars.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = parseInt(btn.getAttribute("data-star"), 10);
+          stars.forEach((s, idx) => {
+            if (idx < val) s.classList.remove("inactive");
+            else s.classList.add("inactive");
+          });
+          starLabel.innerText = labels[val - 1] || labels[4];
+        });
+      });
+    }
+
+    function copyTextSynchronously(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "fixed";
+      temp.style.top = "0";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      temp.setSelectionRange(0, temp.value.length);
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(temp);
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+    }
+
+    function markReviewUsedGlobally(reviewId) {
+      const payload = JSON.stringify({ clinic: CLINIC_SLUG, reviewId });
+      if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: "application/json" });
+        if (navigator.sendBeacon("/api/mark-used", blob)) return;
+      }
+      fetch("/api/mark-used", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    submitGoogleBtn.addEventListener("click", () => {
+      const currentItem = REVIEWS_DECK[currentIndex];
+      if (!currentItem) return;
+
+      const frontEditor = stackStage.querySelector('[data-pos="0"] .review-editor');
+      if (isEditing && frontEditor) {
+        const edited = frontEditor.value.trim();
+        if (edited) currentItem.text = edited;
+      }
+
+      const textToCopy = currentItem.text.trim();
+      copyTextSynchronously(textToCopy);
+
+      // Avoid double-burning KV writes from the exact same device
+      const localUsed = getLocalUsedIds();
+      if (!localUsed.includes(currentItem.id)) {
+        localUsed.push(currentItem.id);
+        try { localStorage.setItem(getLocalUsedKey(), JSON.stringify(localUsed)); } catch (e) {}
+        markReviewUsedGlobally(currentItem.id);
+      }
+
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        window.location.href = CLINIC_META.gmbUrl;
+      }, 650);
+    });
+  </script>
+</body>
+</html>
