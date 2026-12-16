@@ -7,7 +7,7 @@ export default {
     phone: "09011494876",
     phoneDisplay: "090114 94876",
     address: "Swami Vivekanand Udyan, Lane No. 7, Sainik Nagar, Clover Park, Viman Nagar, Pune – 411014",
-    gmbUrl: "https://www.google.com/maps/place/A-1+CHINESE+ABK/data=!4m2!3m1!1s0x3bc2c110db4fcc9d:0xc1a196c5d10f07ea?sa=X&ved=1t:242&hl=en&ictx=111",
+    gmbUrl: "https://g.page/r/CeoHD9HFlqHBEBM/review",
     websiteUrl: "https://www.google.com/maps/place/A-1+CHINESE+ABK/data=!4m2!3m1!1s0x3bc2c110db4fcc9d:0xc1a196c5d10f07ea?sa=X&ved=1t:242&hl=en&ictx=111",
     websiteLabel: "Google Maps",
     theme: {
