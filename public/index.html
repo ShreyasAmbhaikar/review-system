@@ -664,18 +664,26 @@
       max-width: 290px;
       margin: 0 auto;
     }
-    .modal-reopen-btn {
+    .modal-reopen-hint {
       margin-top: 12px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #ffffff;
+      margin-bottom: 6px;
       font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .modal-reopen-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      color: #ffffff;
+      font-size: 12px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
       transition: background 0.15s ease;
     }
     .modal-reopen-btn:active {
@@ -886,8 +894,9 @@
         <p class="modal-desc">
           You have already submitted a review from this device. We truly appreciate your feedback!
         </p>
+        <p id="reopenHint" class="modal-reopen-hint hidden">Haven't added your review yet?</p>
         <button id="reopenGoogleBtn" type="button" class="modal-reopen-btn hidden">
-          Didn't paste yet? Copy &amp; Open Google Again →
+          Open Google Reviews →
         </button>
       </div>
       <div class="qrm-promo">
@@ -1332,6 +1341,7 @@
 
     const alreadySubmittedModal = document.getElementById("alreadySubmittedModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
+    const reopenHint = document.getElementById("reopenHint");
     const reopenGoogleBtn = document.getElementById("reopenGoogleBtn");
     const modalTitleEl = document.getElementById("modalTitle");
     const modalDescEl = alreadySubmittedModal.querySelector(".modal-desc");
@@ -1400,14 +1410,18 @@
       if (mode === "daily_cap") {
         modalTitleEl.textContent = "Thank You for Visiting!";
         modalDescEl.textContent = "Today's quick-review limit has been reached. You can still write your own custom review directly on Google!";
+        reopenHint.classList.add("hidden");
+        reopenGoogleBtn.style.marginTop = "12px";
         reopenGoogleBtn.textContent = "Write Your Own Review on Google →";
         reopenGoogleBtn.classList.remove("hidden");
       } else {
         modalTitleEl.textContent = "Thank You!";
         modalDescEl.textContent = "You have already submitted a review from this device. We truly appreciate your feedback!";
+        reopenHint.classList.remove("hidden");
+        reopenGoogleBtn.style.marginTop = "0";
         reopenGoogleBtn.textContent = lastText
-          ? "Haven't added your review yet? Copy & Open Google →"
-          : "Haven't added your review yet? Open Google Reviews →";
+          ? "Copy & Open Google →"
+          : "Open Google Reviews →";
         reopenGoogleBtn.classList.remove("hidden");
       }
 
