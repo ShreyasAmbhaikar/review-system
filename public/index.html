@@ -920,6 +920,7 @@
 
     let CLINIC_META = null;
     let REVIEWS_DECK = [];
+    let DAILY_CAP_REACHED = false;
     let currentIndex = 0;
     let isEditing = false;
     let isAnimating = false;
@@ -993,6 +994,7 @@
         const data = await res.json();
 
         CLINIC_META = data.clinic;
+        DAILY_CAP_REACHED = Boolean(data.dailyCapReached);
         applyTheme(CLINIC_META.theme);
 
         document.title = `Review ${CLINIC_META.name} | ${CLINIC_META.shortLocation}`;
@@ -1331,7 +1333,10 @@
     const alreadySubmittedModal = document.getElementById("alreadySubmittedModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const reopenGoogleBtn = document.getElementById("reopenGoogleBtn");
+    const modalTitleEl = document.getElementById("modalTitle");
+    const modalDescEl = alreadySubmittedModal.querySelector(".modal-desc");
     const confettiCanvas = document.getElementById("confettiCanvas");
+    let modalMode = "already_submitted";
 
     function launchConfetti() {
       const ctx = confettiCanvas.getContext("2d");
@@ -1387,14 +1392,25 @@
       requestAnimationFrame(tick);
     }
 
-    function openAlreadySubmittedModal() {
+    function openAlreadySubmittedModal(mode = "already_submitted") {
+      modalMode = mode;
       let lastText = "";
       try { lastText = localStorage.getItem(getLocalLastTextKey()) || ""; } catch (e) {}
-      if (lastText) {
+
+      if (mode === "daily_cap") {
+        modalTitleEl.textContent = "Thank You for Visiting!";
+        modalDescEl.textContent = "Today's quick-review limit has been reached. You can still write your own custom review directly on Google!";
+        reopenGoogleBtn.textContent = "Write Your Own Review on Google →";
         reopenGoogleBtn.classList.remove("hidden");
       } else {
-        reopenGoogleBtn.classList.add("hidden");
+        modalTitleEl.textContent = "Thank You!";
+        modalDescEl.textContent = "You have already submitted a review from this device. We truly appreciate your feedback!";
+        reopenGoogleBtn.textContent = lastText
+          ? "Didn't paste yet? Copy & Open Google Again →"
+          : "Open Google Review Page →";
+        reopenGoogleBtn.classList.remove("hidden");
       }
+
       alreadySubmittedModal.classList.add("open");
       launchConfetti();
     }
@@ -1404,16 +1420,23 @@
     }
 
     reopenGoogleBtn.addEventListener("click", () => {
+      if (!CLINIC_META) return;
+      if (modalMode === "daily_cap") {
+        closeAlreadySubmittedModal();
+        window.location.href = CLINIC_META.gmbUrl;
+        return;
+      }
       let lastText = "";
       try { lastText = localStorage.getItem(getLocalLastTextKey()) || ""; } catch (e) {}
-      if (!lastText || !CLINIC_META) return;
-      copyTextSynchronously(lastText);
+      if (lastText) {
+        copyTextSynchronously(lastText);
+        toast.classList.add("show");
+      }
       closeAlreadySubmittedModal();
-      toast.classList.add("show");
       setTimeout(() => {
         toast.classList.remove("show");
         window.location.href = CLINIC_META.gmbUrl;
-      }, 650);
+      }, lastText ? 650 : 120);
     });
 
     closeModalBtn.addEventListener("click", closeAlreadySubmittedModal);
@@ -1429,7 +1452,12 @@
       } catch (e) {}
 
       if (alreadySubmitted) {
-        openAlreadySubmittedModal();
+        openAlreadySubmittedModal("already_submitted");
+        return;
+      }
+
+      if (DAILY_CAP_REACHED) {
+        openAlreadySubmittedModal("daily_cap");
         return;
       }
 

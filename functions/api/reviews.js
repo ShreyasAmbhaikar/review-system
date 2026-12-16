@@ -1,5 +1,11 @@
 import { getClinic } from "../_data/registry.js";
 
+function getISTDateString() {
+  const now = new Date();
+  const istTime = new Date(now.getTime() + 330 * 60 * 1000);
+  return istTime.toISOString().slice(0, 10);
+}
+
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const slug = (url.searchParams.get("clinic") || "").trim().toLowerCase();
@@ -16,11 +22,23 @@ export async function onRequestGet({ request, env }) {
   }
 
   let usedIds = [];
+  let dailyCapReached = false;
+  const today = getISTDateString();
+
   if (env.REVIEW_KV) {
     try {
       const state = await env.REVIEW_KV.get(`clinic:${slug}`, "json");
       if (state && Array.isArray(state.usedIds)) {
         usedIds = state.usedIds;
+      }
+      if (
+        state &&
+        state.dailyDate === today &&
+        typeof state.dailyCap === "number" &&
+        typeof state.dailyCount === "number" &&
+        state.dailyCount >= state.dailyCap
+      ) {
+        dailyCapReached = true;
       }
     } catch (err) {
       // Fallback to full list if KV read fails
@@ -43,7 +61,8 @@ export async function onRequestGet({ request, env }) {
   return new Response(
     JSON.stringify({
       clinic: clinic.meta,
-      reviews: available
+      reviews: available,
+      dailyCapReached
     }),
     {
       status: 200,
