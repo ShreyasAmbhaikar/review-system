@@ -664,6 +664,23 @@
       max-width: 290px;
       margin: 0 auto;
     }
+    .modal-reopen-btn {
+      margin-top: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+    .modal-reopen-btn:active {
+      background: rgba(255, 255, 255, 0.3);
+    }
 
     /* QRM PROMO SECTION INSIDE MODAL */
     .qrm-promo {
@@ -869,6 +886,9 @@
         <p class="modal-desc">
           You have already submitted a review from this device. We truly appreciate your feedback!
         </p>
+        <button id="reopenGoogleBtn" type="button" class="modal-reopen-btn hidden">
+          Didn't paste yet? Copy &amp; Open Google Again →
+        </button>
       </div>
       <div class="qrm-promo">
         <div class="qrm-logo-hero">
@@ -930,6 +950,10 @@
 
     function getLocalSubmittedKey() {
       return `review_sys_submitted_${CLINIC_SLUG}`;
+    }
+
+    function getLocalLastTextKey() {
+      return `review_sys_last_text_${CLINIC_SLUG}`;
     }
 
     function getLocalUsedIds() {
@@ -1306,6 +1330,7 @@
 
     const alreadySubmittedModal = document.getElementById("alreadySubmittedModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
+    const reopenGoogleBtn = document.getElementById("reopenGoogleBtn");
     const confettiCanvas = document.getElementById("confettiCanvas");
 
     function launchConfetti() {
@@ -1363,6 +1388,13 @@
     }
 
     function openAlreadySubmittedModal() {
+      let lastText = "";
+      try { lastText = localStorage.getItem(getLocalLastTextKey()) || ""; } catch (e) {}
+      if (lastText) {
+        reopenGoogleBtn.classList.remove("hidden");
+      } else {
+        reopenGoogleBtn.classList.add("hidden");
+      }
       alreadySubmittedModal.classList.add("open");
       launchConfetti();
     }
@@ -1370,6 +1402,19 @@
     function closeAlreadySubmittedModal() {
       alreadySubmittedModal.classList.remove("open");
     }
+
+    reopenGoogleBtn.addEventListener("click", () => {
+      let lastText = "";
+      try { lastText = localStorage.getItem(getLocalLastTextKey()) || ""; } catch (e) {}
+      if (!lastText || !CLINIC_META) return;
+      copyTextSynchronously(lastText);
+      closeAlreadySubmittedModal();
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+        window.location.href = CLINIC_META.gmbUrl;
+      }, 650);
+    });
 
     closeModalBtn.addEventListener("click", closeAlreadySubmittedModal);
     alreadySubmittedModal.addEventListener("click", (e) => {
@@ -1400,7 +1445,10 @@
       const textToCopy = currentItem.text.trim();
       copyTextSynchronously(textToCopy);
 
-      try { localStorage.setItem(getLocalSubmittedKey(), "1"); } catch (e) {}
+      try {
+        localStorage.setItem(getLocalSubmittedKey(), "1");
+        localStorage.setItem(getLocalLastTextKey(), textToCopy);
+      } catch (e) {}
       const localUsed = getLocalUsedIds();
       if (!localUsed.includes(currentItem.id)) {
         localUsed.push(currentItem.id);
