@@ -337,14 +337,14 @@
     .plum-7 { background: linear-gradient(135deg, #1E293B, #4338CA, #7C3AED); box-shadow: 0 18px 32px -10px rgba(30, 41, 59, 0.38); }
 
     /* CRIMSON STALL / CHAI CAFE THEMES */
-    .chai-0 { background: linear-gradient(135deg, #7F1D1D, #B91C1C, #DC2626); box-shadow: 0 18px 32px -10px rgba(185, 28, 28, 0.38); }
-    .chai-1 { background: linear-gradient(135deg, #991B1B, #DC2626, #EA580C); box-shadow: 0 18px 32px -10px rgba(220, 38, 38, 0.38); }
-    .chai-2 { background: linear-gradient(135deg, #881337, #BE123C, #E11D48); box-shadow: 0 18px 32px -10px rgba(190, 18, 60, 0.36); }
-    .chai-3 { background: linear-gradient(135deg, #9A3412, #C2410C, #D97706); box-shadow: 0 18px 32px -10px rgba(194, 65, 12, 0.36); }
-    .chai-4 { background: linear-gradient(135deg, #450A0A, #991B1B, #B45309); box-shadow: 0 18px 32px -10px rgba(153, 27, 27, 0.38); }
-    .chai-5 { background: linear-gradient(135deg, #7C2D12, #B91C1C, #F59E0B); box-shadow: 0 18px 32px -10px rgba(185, 28, 28, 0.36); }
-    .chai-6 { background: linear-gradient(135deg, #701A75, #9D174D, #DC2626); box-shadow: 0 18px 32px -10px rgba(157, 23, 77, 0.36); }
-    .chai-7 { background: linear-gradient(135deg, #0F766E, #B91C1C, #991B1B); box-shadow: 0 18px 32px -10px rgba(153, 27, 27, 0.36); }
+    .chai-0 { background: linear-gradient(135deg, #B91C1C, #DC2626, #F97316); box-shadow: 0 18px 32px -10px rgba(220, 38, 38, 0.38); }
+    .chai-1 { background: linear-gradient(135deg, #991B1B, #E11D48, #F43F5E); box-shadow: 0 18px 32px -10px rgba(225, 29, 72, 0.38); }
+    .chai-2 { background: linear-gradient(135deg, #BE123C, #EF4444, #FB7185); box-shadow: 0 18px 32px -10px rgba(239, 68, 68, 0.36); }
+    .chai-3 { background: linear-gradient(135deg, #C2410C, #EA580C, #DC2626); box-shadow: 0 18px 32px -10px rgba(234, 88, 12, 0.36); }
+    .chai-4 { background: linear-gradient(135deg, #881337, #BE185D, #EC4899); box-shadow: 0 18px 32px -10px rgba(190, 24, 93, 0.38); }
+    .chai-5 { background: linear-gradient(135deg, #9F1239, #DC2626, #F59E0B); box-shadow: 0 18px 32px -10px rgba(220, 38, 38, 0.36); }
+    .chai-6 { background: linear-gradient(135deg, #B91C1C, #9333EA, #EC4899); box-shadow: 0 18px 32px -10px rgba(185, 28, 28, 0.36); }
+    .chai-7 { background: linear-gradient(135deg, #DC2626, #EF4444, #F59E0B); box-shadow: 0 18px 32px -10px rgba(239, 68, 68, 0.38); }
 
     .card-watermark {
       position: absolute;
@@ -1017,7 +1017,9 @@
         applyTheme(CLINIC_META.theme);
 
         document.title = `Review ${CLINIC_META.name} | ${CLINIC_META.shortLocation}`;
-        document.getElementById("favicon").href = CLINIC_META.logo;
+        const fav = document.getElementById("favicon");
+        fav.type = CLINIC_META.logo.endsWith(".svg") ? "image/svg+xml" : "image/png";
+        fav.href = CLINIC_META.logo;
         document.getElementById("clinicLogo").src = CLINIC_META.logo;
         document.getElementById("clinicTitle").innerText = CLINIC_META.name;
         document.getElementById("googlePill").innerText = `★ ${CLINIC_META.googleRating} Google`;
