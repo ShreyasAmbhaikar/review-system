@@ -3,7 +3,7 @@ export default {
     name: "Dr Poonam's Women's Clinic",
     shortLocation: "Keshav Nagar, Pune",
     googleRating: "5.0",
-    logo: "/logos/dr-poonam.svg",
+    logo: "/logos/dr-poonam.png",
     phone: "08149661830",
     phoneDisplay: "081496 61830",
     address: "Shop No 33, Shopping Complex, Mantra Mesmer Rd, in front of Florida River Bank, Keshav Nagar, Mundhwa, Pune – 411036",
