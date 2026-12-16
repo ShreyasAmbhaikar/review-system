@@ -7,7 +7,7 @@ export default {
     phone: "08149661830",
     phoneDisplay: "081496 61830",
     address: "Shop No 33, Shopping Complex, Mantra Mesmer Rd, in front of Florida River Bank, Keshav Nagar, Mundhwa, Pune – 411036",
-    gmbUrl: "https://www.google.com/maps/place/Dr+Poonam's+Women's+Clinic/@18.5374677,73.9490015,826m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bc2c33f714a97dd:0xd39aed6b8c64a153!8m2!3d18.5374677!4d73.9490015!16s%2Fg%2F11yhcwhnyc?hl=en&entry=ttu",
+    gmbUrl: "https://g.page/r/CVOhZIxr7ZrTEBM/review",
     websiteUrl: "https://drpoonamswomensclinic.vercel.app/best-gynecologist-in-keshav-nagar/",
     websiteLabel: "drpoonamswomensclinic.vercel.app",
     theme: {
