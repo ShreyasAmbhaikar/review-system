@@ -179,7 +179,31 @@ export default {
     { category: "Dental Crowns", text: "My old front metal-fused cap left an ugly grey shadow along the gumline. Dr. Sneha removed it carefully and designed an all-ceramic zirconia crown with natural translucency. It looks indistinguishable from my real tooth—even in bright daylight selfies! So pleased with her craftsmanship. ✨" },
     { category: "Smile Makeover", text: "Walking into Dr. Sneha-The Dental Studio feels more like a welcoming lounge than a cold hospital. She listened carefully to what bothered me about my smile, showed conservative options, and delivered a balanced, healthy makeover without overdoing anything. Easily deserves her 4.9 rating and hundreds of happy patients! ⭐" },
 
-    // === HINGLISH REVIEWS (32) ===
+    // === EXTRA ENGLISH REVIEWS (22 — TO REACH 81% ENGLISH) ===
+    { category: "Frenectomy", text: "Had our son's tongue-tie evaluated and released with a gentle dental laser. Zero stitches, minimal soreness, and remarkably quick healing! 🙏" },
+    { category: "Dentures", text: "Dr. Sneha crafted complete dentures for my grandmother with so much patience during every trial fitting. She eats comfortably and smiles widely again! 😊" },
+    { category: "Gentle Extraction", text: "Was terrified of getting a cracked molar extracted, yet Dr. Sneha removed it smoothly without a hint of pain. Truly gentle hands! 👌" },
+    { category: "Full Mouth Rehab", text: "My mother travelled from Kalyani Nagar for full mouth rehabilitation. Dr. Sneha planned every phase thoughtfully so it stayed comfortable and budget-friendly. 🌟" },
+    { category: "Full Mouth Implants", text: "Clear, transparent consultation for full mouth dental implants with zero hidden charges. Dr. Sneha answers every family question patiently." },
+    { category: "Dental Check-up", text: "Easily one of the most honest dental clinics across Wadgaon Sheri and Kharadi. Never suggests unnecessary tests or overpriced packages! 💯" },
+    { category: "Root Canal Treatment", text: "After a painful experience elsewhere, I dreaded getting another RCT. Dr. Sneha's calm pace and gentle numbness completely erased my dental fear. 🦷" },
+    { category: "Teeth Cleaning", text: "I live near Bramha Suncity and visit every six months for scaling and polishing. Sterilization standards here are genuinely top-notch! ✨" },
+    { category: "Clear Aligners", text: "Didn't want visible metal braces at work, so Dr. Sneha set me up with clear aligners. Nobody notices them and my smile is improving fast! 😁" },
+    { category: "Dental Check-up", text: "Being open until 9:30 PM on weekdays makes it super easy to visit after IT office hours without taking leave. Very convenient! 👍" },
+    { category: "Wisdom Tooth Removal", text: "Developed sudden wisdom tooth swelling near Shiv Shakti Chowk. Dr. Sneha prescribed gentle meds first and completed a clean extraction two days later! 🙏" },
+    { category: "Dental Check-up", text: "Our entire family comes from Mate Nagar for routine checkups. Dr. Sneha is soft-spoken, reassuring, and genuinely invested in long-term care. 😊" },
+    { category: "TMJ & Jaw Pain", text: "Struggled with morning jaw tightness and clicking for months. Dr. Sneha's TMJ checkup and bite guard brought steady relief within weeks! 🙏" },
+    { category: "Night Guards", text: "Custom digital night guard fits snugly and feels super light while sleeping. Waking up without jaw soreness feels wonderful!" },
+    { category: "Dental Veneers", text: "Opted for conservative ceramic veneers on two uneven front teeth. The natural translucency blends effortlessly with the rest of my smile! ✨" },
+    { category: "Laser Dentistry", text: "Minor laser gum contouring took barely 15 minutes with zero stitches and minimal bleeding. Really impressed with the modern equipment here." },
+    { category: "Dental Bonding", text: "Chipped a corner of my upper tooth over the weekend and Dr. Sneha rebuilt it seamlessly with composite bonding in a single visit. 💯" },
+    { category: "Metal & Ceramic Braces", text: "My sister's ceramic braces look subtle and clean. Monthly adjustments are always right on schedule near Datta Mandir! 👍" },
+    { category: "Smile Makeover", text: "Never pushed aggressive crowns—Dr. Sneha designed a gentle, healthy smile makeover using whitening and subtle bonding that looks completely real! 😁" },
+    { category: "Gum Disease Treatment", text: "Swollen, tender gums finally settled down after two thorough periodontal cleanings and practical home-care advice from Dr. Sneha. 😊" },
+    { category: "Tooth Sensitivity", text: "Cold drinks used to trigger sharp pain in my molars. One quick restorative visit sealed the exposed areas and solved it completely! 👍" },
+    { category: "Dental Crowns", text: "Matched the exact shade of my front teeth for a new all-ceramic crown. Fits snugly and feels 100% natural when chewing! ✨" },
+
+    // === HINGLISH REVIEWS (20 — 10%) ===
     { category: "Root Canal Treatment", text: "Dr. Sneha bahut hi polite aur gentle hain. Mera root canal bilkul painless tha, zara bhi dard nahi hua! Wadgaon Sheri mein best dentist. 🙏😊" },
     { category: "Teeth Cleaning", text: "Aaj teeth cleaning aur scaling karwayi. Bilkul smoothly ho gayi, koi sensitivity nahi hui aur clinic opposite Datta Mandir bahut clean hai! ✨" },
     { category: "Dental Implants", text: "Papa ke dental implants ke liye humne kai clinics dekhe, par Dr. Sneha ne sabse honestly har cheez detail mein samjhayi. Ab papa aaram se kha pa rahe hain! 🙏" },
@@ -200,20 +224,8 @@ export default {
     { category: "Metal & Ceramic Braces", text: "Meri sister ke ceramic braces lagwaye hain yahan. Monthly checkups time par hote hain aur charges bhi bahut reasonable hain. 👍" },
     { category: "TMJ & Jaw Pain", text: "Jaw pain aur clicking ki problem kaafi time se thi. Dr. Sneha ne sahi diagnosis karke bahut aaram dila diya. 🙏" },
     { category: "Night Guards", text: "Raat ko daant peesne ki aadat ke liye custom night guard banwaya. Pehanna bahut comfortable hai aur subah ka jaw pain band ho gaya." },
-    { category: "Frenectomy", text: "Bache ka tongue-tie laser se release karwaya. Bahut hi gently aur safely ho gaya, koi zyada dard nahi hua. Thank you Dr. Sneha! 🙏" },
-    { category: "Dentures", text: "Dadi ke liye complete dentures banwaye the. Trial visits mein Dr. Sneha ne bahut patience dikhaya, ab dadi aaram se kha leti hain. 😊" },
-    { category: "Gentle Extraction", text: "Kharaab daant nikalwana tha, injection ka bhi pata nahi chala aur bilkul painless extraction ho gaya. 👌" },
-    { category: "Full Mouth Rehab", text: "Mummy ke full mouth rehabilitation ke liye Kalyani Nagar se aate hain. Har phase ko smoothly aur budget ke hisaab se plan kiya. 🌟" },
-    { category: "Full Mouth Implants", text: "Full mouth implants ka consultation bahut clear aur transparent tha. Koi hidden charges nahi aur doctor poora time deti hain." },
-    { category: "Dental Check-up", text: "Wadgaon Sheri aur Kharadi mein sabse honest dental clinic hai. Faltu ke treatments ya mehenge packages bilkul suggest nahi karti! 💯" },
-    { category: "Root Canal Treatment", text: "Dusre clinic mein bahut bura experience raha tha, par Dr. Sneha ne itne calm aur aaram se RCT kiya ki saara dar nikal gaya. 🦷" },
-    { category: "Teeth Cleaning", text: "Bramha Suncity ke paas rehta hoon, har 6 mahine mein yahin scaling karwata hoon. Sterilization aur hygiene ekdum top class hai! ✨" },
-    { category: "Clear Aligners", text: "Office ke liye braces nahi lagane the, isliye Dr. Sneha ne clear aligners suggest kiye. Koi notice nahi karta aur results zabardast hain! 😁" },
-    { category: "Dental Check-up", text: "Evening timings 9:30 PM tak hain, isliye IT job ke baad easily appointment mil jati hai. Bahut convenient hai! 👍" },
-    { category: "Wisdom Tooth Removal", text: "Swelling ke baad turant Shiv Shakti Chowk ke paas is clinic mein dikhaya. Sahi meds aur gentle extraction se 3 din mein bilkul theek! 🙏" },
-    { category: "Dental Check-up", text: "Main Mate Nagar se aati hoon apni poori family ke checkup ke liye. Dr. Sneha ka nature bahut soft-spoken aur reassuring hai. 😊" },
 
-    // === MINGLISH REVIEWS (MARATHI IN ENGLISH — 28) ===
+    // === MINGLISH REVIEWS (18 — 9%) ===
     { category: "Root Canal Treatment", text: "Dr. Sneha khup chhan ani shant swabhavachya ahet. Majha root canal ekdam painless zala, ajibat tras nahi zala. Wadgaon Sheri madhe best clinic! 🙏😊" },
     { category: "Teeth Cleaning", text: "Aaj teeth cleaning ani scaling karun ghetli. Khup haluwar hatane ani vyavasthit kele—clinic ekdam swachha ani hygienic ahe. ✨" },
     { category: "Dental Implants", text: "Babanchya dental implant sathi aamhi ithe aalo hoto. Doctoranni sarva mahiti nit samjavun sangitli ani surgery pan sukharup zali. 🙏" },
@@ -231,16 +243,6 @@ export default {
     { category: "Dental Veneers", text: "Pudhchya datanvar ceramic veneers basavlet. Itka natural look aala ahe ki konala lakshat pan yet nahi! 😊" },
     { category: "Laser Dentistry", text: "Laser treatment mule hirdyanchi choti procedure take na gheta ani ajibat dukhna na hota patkan zali. Modern clinic!" },
     { category: "Dental Bonding", text: "Pudhchya datacha kopra thoda tutla hota, Dr. Sneha ni ekach sitting madhe bonding karun purvisarkha karun dila. 💯" },
-    { category: "Metal & Ceramic Braces", text: "Majhya bahiniche ceramic braces ithe lavle ahet. Dar mahinyala appointment time var aste ani fees pan yogya ahet. 👍" },
-    { category: "TMJ & Jaw Pain", text: "Jabda dukhnyacha ani click honyacha khup tras hota. Dr. Sneha chya yogya sallyamule khup farak padla ahe. 🙏" },
-    { category: "Night Guards", text: "Ratri data chavnyachya savayisathi custom night guard banavun ghetla. Sakalche jabdyache dukhne ata purnapane band zale!" },
-    { category: "Frenectomy", text: "Mulachi tongue-tie laser ne khup haluwar ani surakshit ritine mokli keli. Dr. Sneha che manapasun aabhar! 🙏" },
-    { category: "Dentures", text: "Aajinsathi navin kavli (dentures) banavun ghetli. Dr. Sneha ne khup dhirane ani premane fitting kele, ata aaji nit khatat. 😊" },
-    { category: "Gentle Extraction", text: "Kharaab zalela dat kadhaycha hota, injection pan janavla nahi ani ekdam aaramat extraction zala. 👌" },
-    { category: "Full Mouth Rehab", text: "Kalyani Nagar madhun aaichya full mouth rehabilitation sathi yeto. Pratyek tappa ekdam vyavasthit ani bharvasyacha! 🌟" },
-    { category: "Dental Check-up", text: "Wadgaon Sheri ani Kharadi madhil sarvat vishwasu dental clinic. Ugachach mahagde upchar suggest karat nahit. 💯" },
-    { category: "Teeth Cleaning", text: "Pratyek instrument fresh ani sterilized vapartat. Anand Park ani Bramha Suncity javal best dental studio! ✨" },
-    { category: "Dental Check-up", text: "Sandhyakali 9:30 paryant chalu aslyamule office nantar yene khup soyeeche hote. Staff pan khup polite ahe! 👍" },
-    { category: "Root Canal Treatment", text: "Pahilya vait anubhavamule RCT chi bhiti hoti, pan Dr. Sneha ni itkya kaljine upchar kele ki bhiti purnapane nighun geli. 🦷" }
+    { category: "Metal & Ceramic Braces", text: "Majhya bahiniche ceramic braces ithe lavle ahet. Dar mahinyala appointment time var aste ani fees pan yogya ahet. 👍" }
   ]
 };
