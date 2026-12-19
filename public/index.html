@@ -1032,6 +1032,21 @@
         fav.type = favSrc.endsWith(".svg") ? "image/svg+xml" : "image/png";
         fav.href = favSrc;
         document.getElementById("clinicLogo").src = CLINIC_META.logo;
+        if (CLINIC_META.theme.headerBg) {
+          const headerEl = document.querySelector(".site-header");
+          headerEl.style.background = CLINIC_META.theme.headerBg;
+          headerEl.style.borderBottomColor = CLINIC_META.theme.headerBorder || CLINIC_META.theme.headerBg;
+        }
+        if (CLINIC_META.theme.headerText) {
+          document.getElementById("clinicTitle").style.color = CLINIC_META.theme.headerText;
+        }
+        if (CLINIC_META.theme.headerSub) {
+          document.getElementById("clinicShortLoc").style.color = CLINIC_META.theme.headerSub;
+        }
+        if (CLINIC_META.theme.logoWidth) {
+          const logoBox = document.getElementById("clinicLogo").parentElement;
+          logoBox.style.width = CLINIC_META.theme.logoWidth;
+        }
         document.getElementById("clinicTitle").innerText = CLINIC_META.name;
         document.getElementById("googlePill").innerText = `★ ${CLINIC_META.googleRating} Google`;
         document.getElementById("clinicShortLoc").innerText = CLINIC_META.shortLocation;
