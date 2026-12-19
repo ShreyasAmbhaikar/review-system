@@ -3,7 +3,7 @@ export default {
     name: "Dr. Sneha-The Dental Studio",
     shortLocation: "Wadgaon Sheri, Pune",
     googleRating: "4.9",
-    logo: "/logos/dr-sneha.svg",
+    logo: "/logos/dr-sneha.png",
     phone: "09766655007",
     phoneDisplay: "097666 55007",
     address: "Ground Floor, Swaraj Complex, Shop No.2/3/4, opp. Datta Mandir, Wadgaon Sheri, Pune, Maharashtra 411014",
@@ -23,6 +23,7 @@ export default {
       headerAccent: "linear-gradient(90deg, #0D4A4E, #0F766E, #84CC16)",
       ctaGradient: "linear-gradient(90deg, #0D4A4E, #0F766E, #16A34A)",
       ctaShadow: "rgba(13, 74, 78, 0.38)",
+      logoBg: "#0D4A4E",
       cardSet: "studio"
     }
   },
