@@ -10,6 +10,23 @@ const CLINICS = {
   "a1-chinese-abk": a1ChineseAbk
 };
 
+const DAILY_CAP_CONFIG = {
+  "dr-varun-dental-clinic": { min: 10, max: 10 },
+  "a1-chinese-abk": { min: 10, max: 10 },
+  "dr-poonams-womens-clinic": { min: 10, max: 10 },
+  "dr-gayatri-family-dental-clinic": { min: 7, max: 13 }
+};
+
 export function getClinic(slug) {
   return CLINICS[slug] || null;
+}
+
+export function getDailyCapConfig(slug) {
+  return DAILY_CAP_CONFIG[slug] || { min: 7, max: 13 };
+}
+
+export function rollDailyCap(slug) {
+  const { min, max } = getDailyCapConfig(slug);
+  if (min === max) return min;
+  return Math.floor(Math.random() * (max - min + 1)) + min;
 }

@@ -1,4 +1,4 @@
-import { getClinic } from "../_data/registry.js";
+import { getClinic, getDailyCapConfig, rollDailyCap } from "../_data/registry.js";
 
 const IP_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes
 const MAX_RECENT_IPS = 15;
@@ -7,10 +7,6 @@ function getISTDateString() {
   const now = new Date();
   const istTime = new Date(now.getTime() + 330 * 60 * 1000);
   return istTime.toISOString().slice(0, 10);
-}
-
-function randomCap5to13() {
-  return Math.floor(Math.random() * 9) + 5; // 5..13 inclusive
 }
 
 async function hashIp(ip) {
@@ -57,6 +53,7 @@ export async function onRequestPost({ request, env }) {
   const nowMs = Date.now();
   const clientIp = request.headers.get("CF-Connecting-IP") || "";
   const ipHash = await hashIp(clientIp);
+  const capCfg = getDailyCapConfig(slug);
 
   let state = null;
   try {
@@ -69,7 +66,7 @@ export async function onRequestPost({ request, env }) {
     state = {
       usedIds: [],
       dailyDate: today,
-      dailyCap: randomCap5to13(),
+      dailyCap: rollDailyCap(slug),
       dailyCount: 0,
       recentIps: []
     };
@@ -78,11 +75,16 @@ export async function onRequestPost({ request, env }) {
   if (!Array.isArray(state.usedIds)) state.usedIds = [];
   if (!Array.isArray(state.recentIps)) state.recentIps = [];
 
-  // Roll a fresh independent random cap (5..13) on a new IST day
+  // Roll a fresh per-clinic cap on a new IST day
   if (state.dailyDate !== today) {
     state.dailyDate = today;
-    state.dailyCap = randomCap5to13();
+    state.dailyCap = rollDailyCap(slug);
     state.dailyCount = 0;
+  } else if (capCfg.min === capCfg.max) {
+    // Enforce fixed cap immediately even on existing same-day records
+    state.dailyCap = capCfg.min;
+  } else if (typeof state.dailyCap !== "number" || state.dailyCap < capCfg.min || state.dailyCap > capCfg.max) {
+    state.dailyCap = rollDailyCap(slug);
   }
 
   // Prune expired IP entries older than 5 minutes
@@ -101,7 +103,7 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
-  // Hard random daily cap check: skip KV write if today's cap is reached
+  // Hard daily cap check: skip KV write if today's cap is reached
   if (state.dailyCount >= state.dailyCap) {
     return new Response(
       JSON.stringify({

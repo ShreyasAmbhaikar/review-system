@@ -1,4 +1,4 @@
-import { getClinic } from "../_data/registry.js";
+import { getClinic, getDailyCapConfig } from "../_data/registry.js";
 
 function getISTDateString() {
   const now = new Date();
@@ -24,6 +24,7 @@ export async function onRequestGet({ request, env }) {
   let usedIds = [];
   let dailyCapReached = false;
   const today = getISTDateString();
+  const capCfg = getDailyCapConfig(slug);
 
   if (env.REVIEW_KV) {
     try {
@@ -31,14 +32,16 @@ export async function onRequestGet({ request, env }) {
       if (state && Array.isArray(state.usedIds)) {
         usedIds = state.usedIds;
       }
-      if (
-        state &&
-        state.dailyDate === today &&
-        typeof state.dailyCap === "number" &&
-        typeof state.dailyCount === "number" &&
-        state.dailyCount >= state.dailyCap
-      ) {
-        dailyCapReached = true;
+      if (state && state.dailyDate === today && typeof state.dailyCount === "number") {
+        const effectiveCap =
+          capCfg.min === capCfg.max
+            ? capCfg.min
+            : typeof state.dailyCap === "number"
+              ? Math.min(capCfg.max, Math.max(capCfg.min, state.dailyCap))
+              : capCfg.max;
+        if (state.dailyCount >= effectiveCap) {
+          dailyCapReached = true;
+        }
       }
     } catch (err) {
       // Fallback to full list if KV read fails
