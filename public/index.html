@@ -1027,19 +1027,11 @@
         applyTheme(CLINIC_META.theme);
 
         document.title = `Review ${CLINIC_META.name} | ${CLINIC_META.shortLocation}`;
+        const favSrc = CLINIC_META.favicon || CLINIC_META.logo;
         const fav = document.getElementById("favicon");
-        fav.type = CLINIC_META.logo.endsWith(".svg") ? "image/svg+xml" : "image/png";
-        fav.href = CLINIC_META.logo;
-        const logoImg = document.getElementById("clinicLogo");
-        logoImg.src = CLINIC_META.logo;
-        if (CLINIC_META.theme.logoBg) {
-          const logoBox = logoImg.parentElement;
-          logoBox.style.background = CLINIC_META.theme.logoBg;
-          logoBox.style.borderRadius = "10px";
-          logoBox.style.padding = "5px 7px";
-          logoBox.style.width = "72px";
-          logoBox.style.height = "40px";
-        }
+        fav.type = favSrc.endsWith(".svg") ? "image/svg+xml" : "image/png";
+        fav.href = favSrc;
+        document.getElementById("clinicLogo").src = CLINIC_META.logo;
         document.getElementById("clinicTitle").innerText = CLINIC_META.name;
         document.getElementById("googlePill").innerText = `★ ${CLINIC_META.googleRating} Google`;
         document.getElementById("clinicShortLoc").innerText = CLINIC_META.shortLocation;
