@@ -3,13 +3,15 @@ import drGayatri from "./dr-gayatri.js";
 import drPoonam from "./dr-poonam.js";
 import a1ChineseAbk from "./a1-chinese-abk.js";
 import drSneha from "./dr-sneha.js";
+import drChintan from "./dr-chintan.js";
 
 const CLINICS = {
   "dr-varun-dental-clinic": drVarun,
   "dr-gayatri-family-dental-clinic": drGayatri,
   "dr-poonams-womens-clinic": drPoonam,
   "a1-chinese-abk": a1ChineseAbk,
-  "dr-sneha-dentist": drSneha
+  "dr-sneha-dentist": drSneha,
+  "dr-chintan-gujarathi-plastic-surgeon": drChintan
 };
 
 const DAILY_CAP_CONFIG = {
@@ -17,7 +19,8 @@ const DAILY_CAP_CONFIG = {
   "a1-chinese-abk": { min: 10, max: 10 },
   "dr-poonams-womens-clinic": { min: 10, max: 10 },
   "dr-gayatri-family-dental-clinic": { min: 7, max: 13 },
-  "dr-sneha-dentist": { min: 15, max: 15 }
+  "dr-sneha-dentist": { min: 15, max: 15 },
+  "dr-chintan-gujarathi-plastic-surgeon": { min: 15, max: 15 }
 };
 
 export function getClinic(slug) {
