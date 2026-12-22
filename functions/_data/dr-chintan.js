@@ -1,9 +1,10 @@
 export default {
   meta: {
     name: "Dr. Chintan Gujarathi",
+    subtitle: "Plastic Surgeon",
     shortLocation: "Ruby Hall Clinic, Pune",
     googleRating: "5.0",
-    logo: "/logos/dr-chintan.svg",
+    logo: "",
     phone: "07977429688",
     phoneDisplay: "079774 29688",
     address: "Ruby Hall Clinic, 102, 1st Floor, Cancer Building, Sassoon Rd, Pune, Maharashtra 411001",

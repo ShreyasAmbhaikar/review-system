@@ -176,6 +176,17 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .brand-meta {
       display: flex;
       align-items: center;
@@ -837,6 +848,7 @@
           </div>
           <div class="brand-text">
             <h1 id="clinicTitle" class="brand-title"></h1>
+            <p id="clinicSubtitle" class="brand-sub hidden"></p>
             <div class="brand-meta">
               <span id="googlePill" class="google-pill"></span>
               <span id="clinicShortLoc" class="brand-loc"></span>
@@ -1039,9 +1051,26 @@
         document.title = `Review ${CLINIC_META.name} | ${CLINIC_META.shortLocation}`;
         const favSrc = CLINIC_META.favicon || CLINIC_META.logo;
         const fav = document.getElementById("favicon");
-        fav.type = favSrc.endsWith(".svg") ? "image/svg+xml" : "image/png";
-        fav.href = favSrc;
-        document.getElementById("clinicLogo").src = CLINIC_META.logo;
+        if (favSrc) {
+          fav.type = favSrc.endsWith(".svg") ? "image/svg+xml" : "image/png";
+          fav.href = favSrc;
+        }
+        const clinicLogoEl = document.getElementById("clinicLogo");
+        const logoBox = clinicLogoEl.parentElement;
+        if (CLINIC_META.logo) {
+          clinicLogoEl.src = CLINIC_META.logo;
+          logoBox.classList.remove("hidden");
+        } else {
+          logoBox.classList.add("hidden");
+          document.getElementById("clinicTitle").style.fontSize = "16px";
+        }
+        const clinicSubtitleEl = document.getElementById("clinicSubtitle");
+        if (CLINIC_META.subtitle) {
+          clinicSubtitleEl.innerText = CLINIC_META.subtitle;
+          clinicSubtitleEl.classList.remove("hidden");
+        } else {
+          clinicSubtitleEl.classList.add("hidden");
+        }
         if (CLINIC_META.theme.headerBg) {
           const headerEl = document.querySelector(".site-header");
           headerEl.style.background = CLINIC_META.theme.headerBg;
@@ -1052,9 +1081,9 @@
         }
         if (CLINIC_META.theme.headerSub) {
           document.getElementById("clinicShortLoc").style.color = CLINIC_META.theme.headerSub;
+          clinicSubtitleEl.style.color = CLINIC_META.theme.headerSub;
         }
-        if (CLINIC_META.theme.logoWidth) {
-          const logoBox = document.getElementById("clinicLogo").parentElement;
+        if (CLINIC_META.theme.logoWidth && CLINIC_META.logo) {
           logoBox.style.width = CLINIC_META.theme.logoWidth;
         }
         document.getElementById("clinicTitle").innerText = CLINIC_META.name;
