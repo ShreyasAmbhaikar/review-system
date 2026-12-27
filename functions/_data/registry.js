@@ -6,6 +6,7 @@ import drSneha from "./dr-sneha.js";
 import drChintan from "./dr-chintan.js";
 import drChintanKharadi from "./dr-chintan-kharadi.js";
 import suvarnasandhya from "./suvarnasandhya.js";
+import drDeepika from "./dr-deepika.js";
 
 const CLINICS = {
   "dr-varun-dental-clinic": drVarun,
@@ -15,7 +16,8 @@ const CLINICS = {
   "dr-sneha-dentist": drSneha,
   "dr-chintan-gujarathi-ruby-hall-clinic": drChintan,
   "dr-chintan-gujarathi-manipal-hospital-kharadi": drChintanKharadi,
-  "suvarnasandhya-clinic-dr-pushkraj-deshmukh": suvarnasandhya
+  "suvarnasandhya-clinic-dr-pushkraj-deshmukh": suvarnasandhya,
+  "dr-deepika-lalwani-nagwani": drDeepika
 };
 
 const DAILY_CAP_CONFIG = {
@@ -26,7 +28,8 @@ const DAILY_CAP_CONFIG = {
   "dr-sneha-dentist": { min: 15, max: 15 },
   "dr-chintan-gujarathi-ruby-hall-clinic": { min: 15, max: 15 },
   "dr-chintan-gujarathi-manipal-hospital-kharadi": { min: 15, max: 15 },
-  "suvarnasandhya-clinic-dr-pushkraj-deshmukh": { min: 15, max: 15 }
+  "suvarnasandhya-clinic-dr-pushkraj-deshmukh": { min: 15, max: 15 },
+  "dr-deepika-lalwani-nagwani": { min: 15, max: 15 }
 };
 
 export function getClinic(slug) {
