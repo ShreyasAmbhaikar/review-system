@@ -24,6 +24,10 @@ export default {
       pillBorder: "#D8B4FE",
       logoWidth: "60px",
       headerAccent: "linear-gradient(90deg, #4A1570, #7E22CE, #A855F7)",
+      headerBg: "linear-gradient(135deg, #3B0764 0%, #581C87 55%, #7E22CE 100%)",
+      headerText: "#FFFFFF",
+      headerSub: "#F3E8FF",
+      headerBorder: "#3B0764",
       ctaGradient: "linear-gradient(90deg, #4A1570, #6B21A8, #9333EA)",
       ctaShadow: "rgba(74, 21, 112, 0.38)",
       cardSet: "orchid"
