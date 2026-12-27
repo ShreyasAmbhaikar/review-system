@@ -22,6 +22,10 @@ export default {
       pillText: "#4A3960",
       pillBorder: "#D9C8E4",
       headerAccent: "linear-gradient(90deg, #4A3960, #7C629C, #C08497)",
+      headerBg: "linear-gradient(135deg, #3B2C52 0%, #5B4675 55%, #7C629C 100%)",
+      headerText: "#FFFFFF",
+      headerSub: "#EAE1F5",
+      headerBorder: "#3B2C52",
       ctaGradient: "linear-gradient(90deg, #4A3960, #6D548C, #8B6FA8)",
       ctaShadow: "rgba(74, 57, 96, 0.38)",
       cardSet: "lavender"
