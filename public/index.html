@@ -1087,7 +1087,13 @@
           logoBox.style.width = CLINIC_META.theme.logoWidth;
         }
         document.getElementById("clinicTitle").innerText = CLINIC_META.name;
-        document.getElementById("googlePill").innerText = `★ ${CLINIC_META.googleRating} Google`;
+        const googlePillEl = document.getElementById("googlePill");
+        if (CLINIC_META.googleRating) {
+          googlePillEl.innerText = `★ ${CLINIC_META.googleRating} Google`;
+          googlePillEl.classList.remove("hidden");
+        } else {
+          googlePillEl.classList.add("hidden");
+        }
         document.getElementById("clinicShortLoc").innerText = CLINIC_META.shortLocation;
         document.getElementById("callBtn").href = `tel:${CLINIC_META.phone}`;
         document.getElementById("footerTitle").innerText = CLINIC_META.name;
